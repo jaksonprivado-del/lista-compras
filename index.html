@@ -19,12 +19,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 70px 20px 100px;
+      padding: 70px 16px 100px;
     }
 
     .tela {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -110,13 +110,14 @@
     .form-add {
       display: flex;
       width: 100%;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 24px;
     }
 
     .input-item {
       flex: 1;
-      padding: 12px 14px;
+      min-width: 0;
+      padding: 12px 12px;
       font-size: 1rem;
       color: #0f3b73;
       border: 2px solid #0f3b73;
@@ -124,16 +125,29 @@
       outline: none;
     }
 
-    .input-item::placeholder {
+    .input-qtd {
+      width: 64px;
+      padding: 12px 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .input-item::placeholder,
+    .input-qtd::placeholder {
       color: #7c96b8;
     }
 
     .btn-add {
-      padding: 12px 18px;
-      font-size: 0.9rem;
+      padding: 12px 14px;
+      font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       background-color: #0f3b73;
       color: #ffffff;
       border: 2px solid #0f3b73;
@@ -164,8 +178,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
+      gap: 8px;
+      padding: 10px 12px;
       border: 2px solid #0f3b73;
       border-radius: 10px;
       background-color: #ffffff;
@@ -178,21 +192,93 @@
 
     .item-nome {
       flex: 1;
-      font-size: 1rem;
+      min-width: 0;
+      font-size: 0.98rem;
       font-weight: 600;
       color: #0f3b73;
       word-break: break-word;
     }
 
+    /* Bloco central de quantidade */
+    .qtd-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .qtd-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0f3b73;
+    }
+
+    .item-linha.falta .qtd-label {
+      color: #ff6b00;
+    }
+
+    .qtd-controles {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-qtd {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-linha.falta .btn-qtd {
+      border-color: #ff6b00;
+      color: #ff6b00;
+    }
+
+    .btn-qtd:active {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .item-linha.falta .btn-qtd:active {
+      background-color: #ff6b00;
+      color: #ffffff;
+    }
+
+    .qtd-valor {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f3b73;
+    }
+
+    .item-linha.falta .qtd-valor {
+      color: #ff6b00;
+    }
+
     .item-acoes {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-status {
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 6px 10px;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -210,8 +296,8 @@
     }
 
     .btn-lixeira {
-      padding: 6px 10px;
-      font-size: 1rem;
+      padding: 6px 8px;
+      font-size: 0.95rem;
       border-radius: 8px;
       cursor: pointer;
       border: 2px solid #0f3b73;
@@ -239,7 +325,7 @@
 
     .rodape-relatorio .btn {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       padding: 14px 20px;
     }
 
@@ -285,7 +371,8 @@
 
     <div class="form-add">
       <input type="text" id="input-novo-item" class="input-item" placeholder="Digite um item..." />
-      <button class="btn-add" onclick="adicionarItem()">Adicionar</button>
+      <input type="number" id="input-nova-qtd" class="input-qtd" placeholder="Qtd" min="1" value="1" />
+      <button class="btn-add" onclick="adicionarItem()">Add</button>
     </div>
 
     <div id="lista-conteudo" class="lista-container"></div>
@@ -300,7 +387,6 @@
   </div>
 
   <script>
-    // Carrega dados salvos no navegador
     let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
 
@@ -317,20 +403,36 @@
     }
 
     function adicionarItem() {
-      const input = document.getElementById('input-novo-item');
-      const nome = input.value.trim();
+      const inputNome = document.getElementById('input-novo-item');
+      const inputQtd = document.getElementById('input-nova-qtd');
+
+      const nome = inputNome.value.trim();
+      const qtd = Math.max(1, parseInt(inputQtd.value, 10) || 1);
+
       if (!nome) return;
 
       itens.push({
         id: Date.now(),
         nome: nome,
-        tenho: true // Começa como "Tenho" (você pode mudar com 1 toque)
+        qtd: qtd,
+        tenho: true
       });
 
-      input.value = '';
+      inputNome.value = '';
+      inputQtd.value = '1';
       salvarDados();
       renderizarLista();
-      input.focus();
+      inputNome.focus();
+    }
+
+    function alterarQtd(id, delta) {
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+
+      const atual = item.qtd || 1;
+      item.qtd = Math.max(1, atual + delta);
+      salvarDados();
+      renderizarLista();
     }
 
     function alternarStatus(id) {
@@ -358,6 +460,8 @@
         boxRelatorio.classList.add('oculta');
       } else {
         itens.forEach(item => {
+          const qtd = item.qtd || 1;
+
           const linha = document.createElement('div');
           linha.className = item.tenho ? 'item-linha' : 'item-linha falta';
 
@@ -365,6 +469,39 @@
           spanNome.className = 'item-nome';
           spanNome.textContent = item.nome;
 
+          // Bloco central: QUANTIDADE + (- valor +)
+          const qtdBox = document.createElement('div');
+          qtdBox.className = 'qtd-box';
+
+          const qtdLabel = document.createElement('span');
+          qtdLabel.className = 'qtd-label';
+          qtdLabel.textContent = 'Quantidade';
+
+          const qtdControles = document.createElement('div');
+          qtdControles.className = 'qtd-controles';
+
+          const btnMenos = document.createElement('button');
+          btnMenos.className = 'btn-qtd';
+          btnMenos.textContent = '-';
+          btnMenos.onclick = () => alterarQtd(item.id, -1);
+
+          const spanQtd = document.createElement('span');
+          spanQtd.className = 'qtd-valor';
+          spanQtd.textContent = qtd;
+
+          const btnMais = document.createElement('button');
+          btnMais.className = 'btn-qtd';
+          btnMais.textContent = '+';
+          btnMais.onclick = () => alterarQtd(item.id, 1);
+
+          qtdControles.appendChild(btnMenos);
+          qtdControles.appendChild(spanQtd);
+          qtdControles.appendChild(btnMais);
+
+          qtdBox.appendChild(qtdLabel);
+          qtdBox.appendChild(qtdControles);
+
+          // Ações à direita
           const acoes = document.createElement('div');
           acoes.className = 'item-acoes';
 
@@ -383,6 +520,7 @@
           acoes.appendChild(btnLixeira);
 
           linha.appendChild(spanNome);
+          linha.appendChild(qtdBox);
           linha.appendChild(acoes);
           container.appendChild(linha);
         });
@@ -399,21 +537,18 @@
       if (faltando.length === 0) {
         box.innerHTML = '<strong>Relatório</strong>Nenhum item marcado como "Falta" no momento.';
       } else {
-        const nomes = faltando.map(i => i.nome).join(', ');
+        const nomes = faltando.map(i => `${i.nome} (${i.qtd || 1}x)`).join(', ');
         box.innerHTML = `<strong>Itens para comprar (${faltando.length})</strong>${nomes}`;
       }
 
-      // Salva o relatório pronto para usarmos nas próximas telas
       localStorage.setItem('compras_relatorio', JSON.stringify(faltando));
       box.classList.remove('oculta');
     }
 
-    // Permite adicionar apertando Enter no teclado
     document.getElementById('input-novo-item').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') adicionarItem();
     });
 
-    // Inicialização: restaura a tela onde você estava e carrega os itens
     renderizarLista();
     abrirTela(telaAtual);
   </script>
