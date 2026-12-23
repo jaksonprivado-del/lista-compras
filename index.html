@@ -1,92 +1,1648 @@
-<script>
-  (function () {
-    const ID_LISTA_2312 = 'lista_23_12_2026';
-    const ITENS_2312 = [
-      { nome: 'Arroz 2kg', qtd: 1 },
-      { nome: 'Açúcar 2kg', qtd: 1 },
-      { nome: 'Óleo', qtd: 3 },
-      { nome: 'Trigo', qtd: 1 },
-      { nome: 'Leite', qtd: 4 },
-      { nome: 'Leite condensado', qtd: 4 },
-      { nome: 'Extrato de tomate', qtd: 2 },
-      { nome: 'Milho', qtd: 3 },
-      { nome: 'Coco ralado', qtd: 1 },
-      { nome: 'Papel toalha', qtd: 1 },
-      { nome: 'Sal', qtd: 1 },
-      { nome: 'Café', qtd: 2 },
-      { nome: 'Refrigerante', qtd: 1 },
-      { nome: 'Papel higiênico', qtd: 1 },
-      { nome: 'Sabonete', qtd: 6 },
-      { nome: 'Pasta de dente', qtd: 2 },
-      { nome: 'Bom ar', qtd: 1 },
-      { nome: 'Enxaguante bucal', qtd: 1 },
-      { nome: 'Leite em pó', qtd: 1 },
-      { nome: 'Batata palha', qtd: 1 },
-      { nome: 'Mussarela', qtd: 1 },
-      { nome: 'Pão de forma', qtd: 1 },
-      { nome: 'Cloro grande', qtd: 1 },
-      { nome: 'Manteiga', qtd: 1 },
-      { nome: 'Margarina', qtd: 1 },
-      { nome: 'Requeijão', qtd: 1 },
-      { nome: 'Sabão em pó', qtd: 1 },
-      { nome: 'Amaciante bom', qtd: 2 },
-      { nome: 'Amaciante ruim grande', qtd: 1 },
-      { nome: 'Detergente', qtd: 4 },
-      { nome: 'Detergente grande', qtd: 1 },
-      { nome: 'Pedra de vaso', qtd: 3 },
-      { nome: 'Catchup', qtd: 1 },
-      { nome: 'Desodorante', qtd: 1 },
-      { nome: 'Escova de dente', qtd: 1 },
-      { nome: 'Cotonete', qtd: 1 },
-      { nome: 'Veja', qtd: 4 },
-      { nome: 'Pinho sol pequeno', qtd: 1 },
-      { nome: 'Pipoca', qtd: 1 },
-      { nome: 'Farinha', qtd: 1 },
-      { nome: 'Saco de lixo', qtd: 1 },
-      { nome: 'Plástico filme', qtd: 1 },
-      { nome: 'Papel alumínio', qtd: 1 },
-      { nome: 'Bacon', qtd: 1 },
-      { nome: 'Sardinha', qtd: 1 },
-      { nome: 'Ovos', qtd: 1 },
-      { nome: 'Bis', qtd: 1 },
-      { nome: 'Barra de Chocolate', qtd: 1 },
-      { nome: 'Nutella', qtd: 1 }
-    ];
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compras</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = '+ Criar Lista 23/12';
-    btn.style.cssText = 'position:fixed;top:10px;left:12px;z-index:70;padding:5px 10px;border-radius:999px;border:2px solid #ff6b00;background:#ff6b00;color:#fff;font-size:0.72rem;font-weight:700;cursor:pointer;';
+    body {
+      background-color: #ffffff;
+      color: #0f3b73;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 10px 110px;
+    }
 
-    btn.onclick = function () {
-      if (listasCriadas.some(l => l.id === ID_LISTA_2312)) {
-        listaAtivaId = ID_LISTA_2312;
-        abrirTela('tela-lista-ativa');
+    .sync-badge {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 60;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid #0f3b73;
+      background-color: #eef4fb;
+      color: #0f3b73;
+    }
+
+    .sync-badge.ok {
+      border-color: #0f3b73;
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .sync-badge.offline {
+      border-color: #ff6b00;
+      background-color: #fff6f0;
+      color: #ff6b00;
+    }
+
+    .tela {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .oculta {
+      display: none !important;
+    }
+
+    .btn-voltar {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: #0f3b73;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      padding: 4px 0;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #0f3b73;
+      margin-bottom: 18px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .btn {
+      padding: 15px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .btn-azul {
+      background-color: #0f3b73;
+      color: #ffffff;
+      border: 2px solid #0f3b73;
+    }
+
+    .btn-laranja {
+      background-color: #ff6b00;
+      color: #ffffff;
+      border: 2px solid #ff6b00;
+    }
+
+    .btn-branco {
+      background-color: #ffffff;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+    }
+
+    .form-add {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .input-item {
+      flex: 1 1 150px;
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .input-item::placeholder {
+      color: #7c96b8;
+    }
+
+    .input-valor-mini {
+      width: 96px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .base-picker {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 7px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .base-picker-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-mini {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .base-picker-valor {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .btn-add {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: #0f3b73;
+      color: #ffffff;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .resumo-lista {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #eef4fb;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .resumo-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progresso-linha {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .progresso-trilha {
+      flex: 1;
+      height: 12px;
+      background-color: #ffffff;
+      border: 1.5px solid #0f3b73;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progresso-barra {
+      height: 100%;
+      width: 0%;
+      background-color: #ff6b00;
+      transition: width 0.2s ease;
+    }
+
+    .progresso-pct {
+      min-width: 42px;
+      text-align: right;
+      font-size: 0.82rem;
+      color: #0f3b73;
+    }
+
+    .resumo-lista .total-destaque {
+      color: #ff6b00;
+      font-size: 1rem;
+    }
+
+    .sub-abas {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-aba {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 10px;
+      border: 2px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      cursor: pointer;
+    }
+
+    .btn-aba.ativa {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .btn-aba.aba-pegos.ativa {
+      background-color: #ff6b00;
+      border-color: #ff6b00;
+      color: #ffffff;
+    }
+
+    .lista-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .lista-vazia {
+      text-align: center;
+      color: #7c96b8;
+      font-size: 0.95rem;
+      margin-top: 20px;
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 9px 8px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .item-card.falta,
+    .item-card.pego {
+      border-color: #ff6b00;
+      background-color: #fff6f0;
+    }
+
+    .item-linha-unica {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .item-nome {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f3b73;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-card.falta .item-nome,
+    .item-card.falta .tag-base,
+    .item-card.falta .qtd-valor {
+      color: #ff6b00;
+    }
+
+    .item-card.pego .item-nome {
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
+    .tag-base {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0f3b73;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 2px 4px;
+      border-radius: 6px;
+      background-color: rgba(15, 59, 115, 0.08);
+    }
+
+    .item-card.falta .tag-base {
+      background-color: rgba(255, 107, 0, 0.12);
+    }
+
+    .qtd-controles {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .btn-qtd {
+      width: 26px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1.5px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .item-card.falta .btn-qtd {
+      border-color: #ff6b00;
+      color: #ff6b00;
+    }
+
+    .qtd-valor {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f3b73;
+    }
+
+    .valor-controles {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-left: 10px;
+      padding: 2px 4px;
+      border: 1.5px solid #0f3b73;
+      border-radius: 7px;
+      background-color: #ffffff;
+    }
+
+    .btn-valor-passo {
+      width: 26px;
+      height: 28px;
+      border-radius: 5px;
+      border: 1.5px solid #0f3b73;
+      background-color: #eef4fb;
+      color: #0f3b73;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn-valor-passo:active {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .tag-valor-texto {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0f3b73;
+      white-space: nowrap;
+      padding: 0 3px;
+    }
+
+    .btn-status,
+    .btn-voltar-item {
+      padding: 6px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-status {
+      border: 1.5px solid #0f3b73;
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .item-card.falta .btn-status {
+      border-color: #ff6b00;
+      background-color: #ff6b00;
+    }
+
+    .btn-voltar-item {
+      border: 1.5px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+    }
+
+    .btn-icone {
+      padding: 5px 5px;
+      font-size: 0.78rem;
+      line-height: 1;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1.5px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      flex-shrink: 0;
+    }
+
+    .edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1.5px solid #0f3b73;
+    }
+
+    .edit-linha {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .input-valor-edit {
+      width: 120px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+
+    .btn-salvar-edit,
+    .btn-cancelar-edit {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 2px solid #0f3b73;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-salvar-edit {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .btn-cancelar-edit {
+      background-color: #ffffff;
+      color: #0f3b73;
+    }
+
+    .aviso-relatorio {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 2px solid #ff6b00;
+      border-radius: 10px;
+      background-color: #fff6f0;
+      color: #0f3b73;
+      font-size: 0.92rem;
+    }
+
+    .aviso-relatorio strong {
+      display: block;
+      color: #ff6b00;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .btn-nova-lista-relatorio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .lista-salva-card {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .lista-salva-info {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .lista-salva-nome {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f3b73;
+    }
+
+    .lista-salva-meta {
+      font-size: 0.78rem;
+      color: #557096;
+      margin-top: 2px;
+    }
+
+    .rodape-relatorio {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-top: 2px solid #0f3b73;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .rodape-stack {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rodape-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rodape-stack .btn {
+      padding: 12px 12px;
+      font-size: 0.85rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 59, 115, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background-color: #ffffff;
+      border: 2px solid #0f3b73;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-acoes {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+  <div id="sync-badge" class="sync-badge" onclick="puxarNuvem(false)">Sync: local</div>
+
+  <div id="tela-inicial" class="tela">
+    <h1>Compras</h1>
+    <div class="menu">
+      <button class="btn btn-azul" onclick="abrirTela('tela-lista-completa')">Lista Completa</button>
+      <button class="btn btn-laranja" onclick="abrirModalNovaLista('vazia')">Iniciar Lista</button>
+      <button class="btn btn-branco" onclick="abrirTela('tela-listas-criadas')">Listas Criadas</button>
+    </div>
+  </div>
+
+  <div id="tela-lista-completa" class="tela oculta">
+    <button class="btn-voltar" onclick="abrirTela('tela-inicial')">← Voltar</button>
+    <h1>Lista Completa</h1>
+
+    <div class="form-add">
+      <input type="text" id="input-novo-item" class="input-item" placeholder="Digite o item..." />
+      <div class="base-picker">
+        <span class="base-picker-label">Base</span>
+        <button type="button" class="btn-mini" onclick="alterarBaseCadastro(-1)">-</button>
+        <span id="valor-base-cadastro" class="base-picker-valor">1</span>
+        <button type="button" class="btn-mini" onclick="alterarBaseCadastro(1)">+</button>
+      </div>
+      <button type="button" class="btn-add" onclick="adicionarItem()">Add</button>
+    </div>
+
+    <div id="lista-conteudo" class="lista-container"></div>
+    <div id="box-relatorio" class="aviso-relatorio oculta"></div>
+
+    <div class="rodape-relatorio">
+      <div class="rodape-stack">
+        <button class="btn btn-laranja" onclick="gerarRelatorio()">
+          Gerar Relatório (<span id="qtd-faltando">0</span>)
+        </button>
+        <button class="btn btn-azul" onclick="abrirModalNovaLista('relatorio')">
+          Gerar Nova Lista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tela-listas-criadas" class="tela oculta">
+    <button class="btn-voltar" onclick="abrirTela('tela-inicial')">← Voltar</button>
+    <h1>Listas Criadas</h1>
+    <div id="listas-criadas-conteudo" class="lista-container"></div>
+  </div>
+
+  <div id="tela-lista-ativa" class="tela oculta">
+    <button class="btn-voltar" onclick="abrirTela('tela-listas-criadas')">← Listas Criadas</button>
+    <h1 id="titulo-lista-ativa">Lista</h1>
+
+    <div id="form-add-ativa" class="form-add">
+      <input type="text" id="input-ativa-item" class="input-item" placeholder="Digite um item..." />
+      <div class="base-picker">
+        <span class="base-picker-label">Qtd</span>
+        <button type="button" class="btn-mini" onclick="alterarQtdCadastroAtiva(-1)">-</button>
+        <span id="valor-qtd-cadastro-ativa" class="base-picker-valor">1</span>
+        <button type="button" class="btn-mini" onclick="alterarQtdCadastroAtiva(1)">+</button>
+      </div>
+      <input type="number" id="input-ativa-valor" class="input-valor-mini" step="0.01" min="0" placeholder="R$" />
+      <button type="button" class="btn-add" onclick="adicionarItemAtiva()">Add</button>
+    </div>
+
+    <div class="resumo-lista">
+      <div class="resumo-topo">
+        <span id="resumo-pegos">Pegos: 0 de 0</span>
+        <span>Total: <strong id="resumo-total" class="total-destaque">R$ 0,00</strong></span>
+      </div>
+      <div class="progresso-linha">
+        <div class="progresso-trilha">
+          <div id="barra-progresso" class="progresso-barra"></div>
+        </div>
+        <span id="texto-progresso" class="progresso-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="sub-abas">
+      <button id="aba-a-pegar" type="button" class="btn-aba ativa" onclick="trocarSubAbaAtiva('a-pegar')">
+        A pegar (<span id="qtd-a-pegar">0</span>)
+      </button>
+      <button id="aba-pegos" type="button" class="btn-aba aba-pegos" onclick="trocarSubAbaAtiva('pegos')">
+        Itens pegos (<span id="qtd-pegos-aba">0</span>)
+      </button>
+    </div>
+
+    <div id="lista-ativa-conteudo" class="lista-container"></div>
+
+    <div class="rodape-relatorio">
+      <div class="rodape-stack">
+        <div class="rodape-grid-2">
+          <button type="button" class="btn btn-laranja" onclick="trocarSubAbaAtiva('pegos')">
+            Itens Pegos (<span id="qtd-pegos-rodape">0</span>)
+          </button>
+          <button type="button" class="btn btn-azul" onclick="concluirListaAtiva()">
+            OK — Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-nova-lista" class="modal-backdrop oculta">
+    <div class="modal-box">
+      <div id="modal-titulo-lista" class="modal-titulo">Nome da nova lista</div>
+      <input type="text" id="input-nome-lista" class="input-item" placeholder="Ex: Mercado 12/2026" />
+      <div class="modal-acoes">
+        <button type="button" class="btn-cancelar-edit" onclick="fecharModalNovaLista()">Cancelar</button>
+        <button type="button" class="btn-salvar-edit" onclick="confirmarNovaLista()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_URL = 'https://compras-casa-2befc-default-rtdb.firebaseio.com';
+    const SALA_COMPARTILHADA = 'casa-jakson';
+
+    let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
+    let listasCriadas = JSON.parse(localStorage.getItem('compras_listas_criadas')) || [];
+    let memoriaPrecos = JSON.parse(localStorage.getItem('compras_memoria_precos')) || {};
+    let listaAtivaId = localStorage.getItem('compras_lista_ativa_id') || null;
+    let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
+    let subAbaAtiva = localStorage.getItem('compras_sub_aba_ativa') || 'a-pegar';
+    let modoCriacaoLista = 'relatorio';
+
+    let baseCadastro = 1;
+    let qtdCadastroAtiva = 1;
+    let editandoId = null;
+    let rascunhoNome = '';
+    let rascunhoBase = 1;
+
+    let editandoAtivaId = null;
+    let rascunhoAtivaNome = '';
+    let rascunhoAtivaValor = 0;
+    let rascunhoAtivaQtd = 1;
+
+    let syncTimer = null;
+    let ultimoHashRemoto = '';
+    let syncInicialConcluido = false;
+
+    function firebaseConfigurado() {
+      return FIREBASE_URL.startsWith('https://') && !FIREBASE_URL.includes('SEU-PROJETO');
+    }
+
+    function endpointSala() {
+      return `${FIREBASE_URL.replace(/\/+$/, '')}/salas/${encodeURIComponent(SALA_COMPARTILHADA)}.json`;
+    }
+
+    function setSyncBadge(texto, estado = '') {
+      const el = document.getElementById('sync-badge');
+      el.textContent = texto;
+      el.className = `sync-badge ${estado}`.trim();
+    }
+
+    function normalizarChaveItem(nome) {
+      return String(nome || '').trim().toLowerCase();
+    }
+
+    function registrarMemoriaPreco(nome, valor) {
+      const chave = normalizarChaveItem(nome);
+      const num = Number(valor) || 0;
+      if (!chave || num <= 0) return;
+      memoriaPrecos[chave] = Number(num.toFixed(2));
+      localStorage.setItem('compras_memoria_precos', JSON.stringify(memoriaPrecos));
+    }
+
+    function obterPassoPreco(valorAtual) {
+      const v = Number(valorAtual) || 0;
+      if (v < 10) return 0.5;
+      if (v < 50) return 1;
+      return 5;
+    }
+
+    function formatarMoedaCurta(valor) {
+      const num = Number(valor) || 0;
+      return 'R$' + num.toFixed(2).replace('.', ',');
+    }
+
+    function formatarMoeda(valor) {
+      return (Number(valor) || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
+    function renderizarTelaAtual() {
+      renderizarLista();
+      if (telaAtual === 'tela-listas-criadas') renderizarListasCriadas();
+      if (telaAtual === 'tela-lista-ativa') renderizarListaAtiva();
+    }
+
+    function salvarDados(sincronizar = true) {
+      localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
+      localStorage.setItem('compras_listas_criadas', JSON.stringify(listasCriadas));
+      localStorage.setItem('compras_memoria_precos', JSON.stringify(memoriaPrecos));
+      localStorage.setItem('compras_sub_aba_ativa', subAbaAtiva);
+      if (listaAtivaId) {
+        localStorage.setItem('compras_lista_ativa_id', listaAtivaId);
+      }
+      if (sincronizar && firebaseConfigurado()) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(enviarNuvem, 350);
+      }
+    }
+
+    async function puxarNuvem(silencioso = false) {
+      if (!firebaseConfigurado()) {
+        setSyncBadge('Sync: local');
+        return;
+      }
+      try {
+        const res = await fetch(endpointSala(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const dados = await res.json();
+
+        if (!dados) {
+          if (!syncInicialConcluido && (itens.length || listasCriadas.length)) {
+            await enviarNuvem();
+          }
+          syncInicialConcluido = true;
+          setSyncBadge('Sync: OK', 'ok');
+          return;
+        }
+
+        const hash = JSON.stringify({
+          i: dados.itens || [],
+          l: dados.listasCriadas || [],
+          m: dados.memoriaPrecos || {}
+        });
+
+        syncInicialConcluido = true;
+        setSyncBadge('Sync: OK', 'ok');
+
+        if (hash === ultimoHashRemoto) return;
+        ultimoHashRemoto = hash;
+
+        itens = Array.isArray(dados.itens) ? dados.itens : [];
+        listasCriadas = Array.isArray(dados.listasCriadas) ? dados.listasCriadas : [];
+        memoriaPrecos = (dados.memoriaPrecos && typeof dados.memoriaPrecos === 'object') ? dados.memoriaPrecos : {};
+
+        if (listaAtivaId && !listasCriadas.some(l => l.id === listaAtivaId)) {
+          listaAtivaId = listasCriadas[0]?.id || null;
+        }
+
+        salvarDados(false);
+        renderizarTelaAtual();
+      } catch (e) {
+        if (!silencioso) console.warn('Falha ao puxar nuvem:', e);
+        setSyncBadge('Sync: offline', 'offline');
+      }
+    }
+
+    async function enviarNuvem() {
+      if (!firebaseConfigurado()) return;
+      const payload = {
+        itens,
+        listasCriadas,
+        memoriaPrecos,
+        atualizadoEm: Date.now()
+      };
+      ultimoHashRemoto = JSON.stringify({
+        i: payload.itens,
+        l: payload.listasCriadas,
+        m: payload.memoriaPrecos
+      });
+      try {
+        const res = await fetch(endpointSala(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncBadge('Sync: OK', 'ok');
+      } catch (e) {
+        console.warn('Falha ao enviar nuvem:', e);
+        setSyncBadge('Sync: offline', 'offline');
+      }
+    }
+
+    function abrirTela(idTela) {
+      document.querySelectorAll('.tela').forEach(tela => tela.classList.add('oculta'));
+      const alvo = document.getElementById(idTela) || document.getElementById('tela-inicial');
+      alvo.classList.remove('oculta');
+      telaAtual = alvo.id;
+      localStorage.setItem('compras_tela_atual', telaAtual);
+      window.scrollTo(0, 0);
+      renderizarTelaAtual();
+    }
+
+    function trocarSubAbaAtiva(aba) {
+      subAbaAtiva = aba;
+      editandoAtivaId = null;
+      salvarDados(false);
+      renderizarListaAtiva();
+      window.scrollTo(0, 0);
+    }
+
+    function alterarBaseCadastro(delta) {
+      baseCadastro = Math.max(1, baseCadastro + delta);
+      document.getElementById('valor-base-cadastro').textContent = baseCadastro;
+    }
+
+    function alterarQtdCadastroAtiva(delta) {
+      qtdCadastroAtiva = Math.max(1, qtdCadastroAtiva + delta);
+      document.getElementById('valor-qtd-cadastro-ativa').textContent = qtdCadastroAtiva;
+    }
+
+    function adicionarItem() {
+      const inputNome = document.getElementById('input-novo-item');
+      const nome = inputNome.value.trim();
+      if (!nome) return;
+      const base = Math.max(1, baseCadastro);
+      itens.push({ id: Date.now(), nome, qtdBase: base, qtdAtual: base, qtdComprar: 0, tenho: true });
+      inputNome.value = '';
+      baseCadastro = 1;
+      document.getElementById('valor-base-cadastro').textContent = baseCadastro;
+      salvarDados();
+      renderizarLista();
+      inputNome.focus();
+    }
+
+    function alterarQtdComprar(id, delta) {
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+      item.qtdComprar = Math.max(0, (item.qtdComprar ?? 0) + delta);
+      salvarDados();
+      renderizarLista();
+    }
+
+    function alternarStatus(id) {
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+      item.tenho = !item.tenho;
+      salvarDados();
+      renderizarLista();
+    }
+
+    function excluirItem(id) {
+      if (editandoId === id) editandoId = null;
+      itens = itens.filter(i => i.id !== id);
+      salvarDados();
+      renderizarLista();
+    }
+
+    function iniciarEdicao(id) {
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+      editandoId = id;
+      rascunhoNome = item.nome;
+      rascunhoBase = item.qtdBase ?? item.qtd ?? 1;
+      renderizarLista();
+    }
+
+    function alterarRascunhoBase(delta) {
+      rascunhoBase = Math.max(1, rascunhoBase + delta);
+      renderizarLista();
+    }
+
+    function salvarEdicao(id) {
+      const input = document.getElementById(`edit-nome-${id}`);
+      const novoNome = input ? input.value.trim() : rascunhoNome.trim();
+      if (!novoNome) return;
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+      item.nome = novoNome;
+      item.qtdBase = Math.max(1, rascunhoBase);
+      editandoId = null;
+      salvarDados();
+      renderizarLista();
+    }
+
+    function cancelarEdicao() {
+      editandoId = null;
+      renderizarLista();
+    }
+
+    function renderizarLista() {
+      const container = document.getElementById('lista-conteudo');
+      const boxRelatorio = document.getElementById('box-relatorio');
+      container.innerHTML = '';
+
+      if (itens.length === 0) {
+        container.innerHTML = '<div class="lista-vazia">Nenhum item adicionado ainda.</div>';
+        boxRelatorio.classList.add('oculta');
+      } else {
+        itens.forEach(item => {
+          const base = item.qtdBase ?? item.qtd ?? 1;
+          const comprar = item.qtdComprar ?? 0;
+
+          const card = document.createElement('div');
+          card.className = item.tenho ? 'item-card' : 'item-card falta';
+
+          const linha = document.createElement('div');
+          linha.className = 'item-linha-unica';
+
+          const spanNome = document.createElement('span');
+          spanNome.className = 'item-nome';
+          spanNome.textContent = item.nome;
+
+          const tagBase = document.createElement('span');
+          tagBase.className = 'tag-base';
+          tagBase.textContent = `B:${base}`;
+
+          const controles = document.createElement('div');
+          controles.className = 'qtd-controles';
+
+          const btnMenos = document.createElement('button');
+          btnMenos.type = 'button';
+          btnMenos.className = 'btn-qtd';
+          btnMenos.textContent = '-';
+          btnMenos.onclick = () => alterarQtdComprar(item.id, -1);
+
+          const spanQtd = document.createElement('span');
+          spanQtd.className = 'qtd-valor';
+          spanQtd.textContent = comprar;
+
+          const btnMais = document.createElement('button');
+          btnMais.type = 'button';
+          btnMais.className = 'btn-qtd';
+          btnMais.textContent = '+';
+          btnMais.onclick = () => alterarQtdComprar(item.id, 1);
+
+          controles.append(btnMenos, spanQtd, btnMais);
+
+          const btnStatus = document.createElement('button');
+          btnStatus.type = 'button';
+          btnStatus.className = 'btn-status';
+          btnStatus.textContent = item.tenho ? 'OK' : 'Falta';
+          btnStatus.onclick = () => alternarStatus(item.id);
+
+          const btnEditar = document.createElement('button');
+          btnEditar.type = 'button';
+          btnEditar.className = 'btn-icone';
+          btnEditar.textContent = '✏️';
+          btnEditar.onclick = () => iniciarEdicao(item.id);
+
+          const btnLixeira = document.createElement('button');
+          btnLixeira.type = 'button';
+          btnLixeira.className = 'btn-icone';
+          btnLixeira.textContent = '🗑';
+          btnLixeira.onclick = () => excluirItem(item.id);
+
+          linha.append(spanNome, tagBase, controles, btnStatus, btnEditar, btnLixeira);
+          card.appendChild(linha);
+
+          if (editandoId === item.id) {
+            const editBox = document.createElement('div');
+            editBox.className = 'edit-box';
+
+            const inputEdit = document.createElement('input');
+            inputEdit.type = 'text';
+            inputEdit.id = `edit-nome-${item.id}`;
+            inputEdit.className = 'input-item';
+            inputEdit.value = rascunhoNome;
+            inputEdit.oninput = (e) => { rascunhoNome = e.target.value; };
+
+            const linhaEdit = document.createElement('div');
+            linhaEdit.className = 'edit-linha';
+            linhaEdit.innerHTML = `
+              <div class="base-picker">
+                <span class="base-picker-label">Base</span>
+                <button type="button" class="btn-mini" onclick="alterarRascunhoBase(-1)">-</button>
+                <span class="base-picker-valor">${rascunhoBase}</span>
+                <button type="button" class="btn-mini" onclick="alterarRascunhoBase(1)">+</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-salvar-edit" onclick="salvarEdicao(${item.id})">Salvar</button>
+                <button type="button" class="btn-cancelar-edit" onclick="cancelarEdicao()">Cancelar</button>
+              </div>
+            `;
+            editBox.append(inputEdit, linhaEdit);
+            card.appendChild(editBox);
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('qtd-faltando').textContent = itens.filter(i => !i.tenho).length;
+    }
+
+    function obterItensRelatorio() {
+      return itens.filter(i => !i.tenho && (i.qtdComprar ?? 0) > 0);
+    }
+
+    function gerarRelatorio() {
+      const paraRelatorio = obterItensRelatorio();
+      const box = document.getElementById('box-relatorio');
+
+      if (paraRelatorio.length === 0) {
+        box.innerHTML = '<strong>Relatório</strong>Nenhum item marcado como "Falta" com quantidade (> 0).';
+      } else {
+        const linhas = paraRelatorio.map(i => `${i.nome}: comprar ${i.qtdComprar ?? 0}x (base ${i.qtdBase ?? 1})`);
+        box.innerHTML = `
+          <strong>Itens para comprar (${paraRelatorio.length})</strong>
+          ${linhas.join('<br>')}
+          <button type="button" class="btn btn-azul btn-nova-lista-relatorio" onclick="abrirModalNovaLista('relatorio')">
+            Gerar Nova Lista a partir deste Relatório
+          </button>
+        `;
+      }
+      box.classList.remove('oculta');
+    }
+
+    function abrirModalNovaLista(modo) {
+      modoCriacaoLista = modo;
+      const titulo = document.getElementById('modal-titulo-lista');
+      const input = document.getElementById('input-nome-lista');
+
+      if (modo === 'relatorio' && obterItensRelatorio().length === 0) {
+        alert('Marque ao menos um item como "Falta" e ajuste a quantidade (> 0) antes de gerar uma nova lista.');
         return;
       }
 
-      const novaLista = {
-        id: ID_LISTA_2312,
-        nome: 'Lista 23/12',
-        criadaEm: new Date().toISOString(),
-        itens: ITENS_2312.map((it, idx) => ({
-          id: `item_2312_${idx}`,
-          nome: it.nome,
-          qtdBase: it.qtd,
-          qtd: it.qtd,
-          valorUnit: memoriaPrecos[normalizarChaveItem(it.nome)] || 0,
-          pego: false
-        }))
+      titulo.textContent = modo === 'relatorio' ? 'Nome da nova lista (do relatório)' : 'Nome da nova lista';
+      const hoje = new Date();
+      input.value = `Lista ${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+      document.getElementById('modal-nova-lista').classList.remove('oculta');
+      input.focus();
+      input.select();
+    }
+
+    function fecharModalNovaLista() {
+      document.getElementById('modal-nova-lista').classList.add('oculta');
+    }
+
+    function confirmarNovaLista() {
+      const input = document.getElementById('input-nome-lista');
+      const nomeLista = input.value.trim();
+      if (!nomeLista) return;
+
+      const itensIniciais = modoCriacaoLista === 'relatorio'
+        ? obterItensRelatorio().map(item => ({
+            id: `${item.id}_${Math.floor(Math.random() * 1000)}`,
+            nome: item.nome,
+            qtdBase: item.qtdBase ?? 1,
+            qtd: item.qtdComprar ?? 1,
+            valorUnit: memoriaPrecos[normalizarChaveItem(item.nome)] || 0,
+            pego: false
+          }))
+        : [];
+
+      const novaLista = { id: 'lista_' + Date.now(), nome: nomeLista, criadaEm: new Date().toISOString(), itens: itensIniciais };
+      listasCriadas.unshift(novaLista);
+      listaAtivaId = novaLista.id;
+      subAbaAtiva = 'a-pegar';
+      editandoAtivaId = null;
+      qtdCadastroAtiva = 1;
+      document.getElementById('valor-qtd-cadastro-ativa').textContent = '1';
+      document.getElementById('input-ativa-item').value = '';
+      document.getElementById('input-ativa-valor').value = '';
+
+      salvarDados();
+      fecharModalNovaLista();
+      abrirTela('tela-lista-ativa');
+    }
+
+    function concluirListaAtiva() {
+      salvarDados();
+      abrirTela('tela-listas-criadas');
+    }
+
+    function adicionarItemAtiva() {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      const inputNome = document.getElementById('input-ativa-item');
+      const inputValor = document.getElementById('input-ativa-valor');
+      const nome = inputNome.value.trim();
+      if (!nome) return;
+
+      const digitado = String(inputValor.value).trim();
+      const valorUnit = digitado !== ''
+        ? Math.max(0, parseFloat(digitado.replace(',', '.')) || 0)
+        : (memoriaPrecos[normalizarChaveItem(nome)] || 0);
+
+      if (valorUnit > 0) registrarMemoriaPreco(nome, valorUnit);
+
+      lista.itens.push({
+        id: `item_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        nome,
+        qtdBase: qtdCadastroAtiva,
+        qtd: qtdCadastroAtiva,
+        valorUnit,
+        pego: false
+      });
+
+      inputNome.value = '';
+      inputValor.value = '';
+      qtdCadastroAtiva = 1;
+      document.getElementById('valor-qtd-cadastro-ativa').textContent = '1';
+      salvarDados();
+      renderizarListaAtiva();
+      inputNome.focus();
+    }
+
+    function renderizarListasCriadas() {
+      const container = document.getElementById('listas-criadas-conteudo');
+      container.innerHTML = '';
+
+      if (listasCriadas.length === 0) {
+        container.innerHTML = '<div class="lista-vazia">Nenhuma lista criada ainda. Use "Iniciar Lista" ou gere a partir do relatório.</div>';
+        return;
+      }
+
+      listasCriadas.forEach(lista => {
+        const pegosItens = lista.itens.filter(it => it.pego);
+        const totalPegos = pegosItens.reduce((acc, it) => acc + ((it.qtd || 0) * (it.valorUnit || 0)), 0);
+
+        const card = document.createElement('div');
+        card.className = 'lista-salva-card';
+
+        const info = document.createElement('div');
+        info.className = 'lista-salva-info';
+        info.onclick = () => {
+          listaAtivaId = lista.id;
+          subAbaAtiva = 'a-pegar';
+          editandoAtivaId = null;
+          salvarDados(false);
+          abrirTela('tela-lista-ativa');
+        };
+        info.innerHTML = `
+          <div class="lista-salva-nome">${lista.nome}</div>
+          <div class="lista-salva-meta">${pegosItens.length} de ${lista.itens.length} pegos • Total pegos: ${formatarMoeda(totalPegos)}</div>
+        `;
+
+        const btnExcluir = document.createElement('button');
+        btnExcluir.type = 'button';
+        btnExcluir.className = 'btn-icone';
+        btnExcluir.textContent = '🗑';
+        btnExcluir.onclick = () => excluirListaCriada(lista.id);
+
+        card.append(info, btnExcluir);
+        container.appendChild(card);
+      });
+    }
+
+    function excluirListaCriada(id) {
+      listasCriadas = listasCriadas.filter(l => l.id !== id);
+      if (listaAtivaId === id) listaAtivaId = listasCriadas[0]?.id || null;
+      salvarDados();
+      renderizarListasCriadas();
+    }
+
+    function getListaAtiva() {
+      return listasCriadas.find(l => l.id === listaAtivaId) || null;
+    }
+
+    function alterarQtdAtiva(itemId, delta) {
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
+      if (!item) return;
+      item.qtd = Math.max(1, (item.qtd || 1) + delta);
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function ajustarValorDireto(itemId, direcao) {
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
+      if (!item) return;
+      const atual = Number(item.valorUnit) || 0;
+      const passo = obterPassoPreco(direcao < 0 ? Math.max(0, atual - 0.01) : atual);
+      const novoValor = Math.max(0, Number((atual + direcao * passo).toFixed(2)));
+      item.valorUnit = novoValor;
+      if (novoValor > 0) registrarMemoriaPreco(item.nome, novoValor);
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function alternarPegoAtiva(itemId) {
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
+      if (!item) return;
+      item.pego = !item.pego;
+      if (editandoAtivaId === itemId) editandoAtivaId = null;
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function excluirItemAtiva(itemId) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      lista.itens = lista.itens.filter(i => i.id !== itemId);
+      if (editandoAtivaId === itemId) editandoAtivaId = null;
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function iniciarEdicaoAtiva(itemId) {
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
+      if (!item) return;
+      editandoAtivaId = itemId;
+      rascunhoAtivaNome = item.nome;
+      rascunhoAtivaValor = item.valorUnit || 0;
+      rascunhoAtivaQtd = item.qtd || 1;
+      renderizarListaAtiva();
+    }
+
+    function alterarRascunhoAtivaQtd(delta) {
+      rascunhoAtivaQtd = Math.max(1, rascunhoAtivaQtd + delta);
+      renderizarListaAtiva();
+    }
+
+    function salvarEdicaoAtiva(itemId) {
+      const lista = getListaAtiva();
+      const item = lista?.itens.find(i => i.id === itemId);
+      if (!item) return;
+      const inputNome = document.getElementById(`edit-ativa-nome-${itemId}`);
+      const inputValor = document.getElementById(`edit-ativa-valor-${itemId}`);
+      const nome = inputNome ? inputNome.value.trim() : rascunhoAtivaNome.trim();
+      const valor = inputValor ? Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0) : rascunhoAtivaValor;
+      if (!nome) return;
+      item.nome = nome;
+      item.qtd = Math.max(1, rascunhoAtivaQtd);
+      item.valorUnit = valor;
+      if (valor > 0) registrarMemoriaPreco(nome, valor);
+      editandoAtivaId = null;
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function cancelarEdicaoAtiva() {
+      editandoAtivaId = null;
+      renderizarListaAtiva();
+    }
+
+    function renderizarListaAtiva() {
+      const lista = getListaAtiva();
+      const titulo = document.getElementById('titulo-lista-ativa');
+      const container = document.getElementById('lista-ativa-conteudo');
+      const formAdd = document.getElementById('form-add-ativa');
+
+      if (!lista) {
+        titulo.textContent = 'Lista';
+        container.innerHTML = '<div class="lista-vazia">Nenhuma lista selecionada.</div>';
+        return;
+      }
+
+      titulo.textContent = lista.nome;
+      formAdd.classList.toggle('oculta', subAbaAtiva === 'pegos');
+
+      const itensPegos = lista.itens.filter(i => i.pego);
+      const itensAPegar = lista.itens.filter(i => !i.pego);
+      const totalItens = lista.itens.length;
+      const qtdPegos = itensPegos.length;
+      const pct = totalItens > 0 ? Math.round((qtdPegos / totalItens) * 100) : 0;
+      const totalPegos = itensPegos.reduce((acc, i) => acc + ((i.qtd || 0) * (i.valorUnit || 0)), 0);
+
+      document.getElementById('resumo-pegos').textContent = `Pegos: ${qtdPegos} de ${totalItens}`;
+      document.getElementById('resumo-total').textContent = formatarMoeda(totalPegos);
+      document.getElementById('barra-progresso').style.width = `${pct}%`;
+      document.getElementById('texto-progresso').textContent = `${pct}%`;
+      document.getElementById('qtd-a-pegar').textContent = itensAPegar.length;
+      document.getElementById('qtd-pegos-aba').textContent = qtdPegos;
+      document.getElementById('qtd-pegos-rodape').textContent = qtdPegos;
+      document.getElementById('aba-a-pegar').classList.toggle('ativa', subAbaAtiva === 'a-pegar');
+      document.getElementById('aba-pegos').classList.toggle('ativa', subAbaAtiva === 'pegos');
+
+      const listaVisivel = subAbaAtiva === 'pegos' ? itensPegos : itensAPegar;
+      container.innerHTML = '';
+
+      if (listaVisivel.length === 0) {
+        container.innerHTML = subAbaAtiva === 'pegos'
+          ? '<div class="lista-vazia">Nenhum item pego ainda.</div>'
+          : '<div class="lista-vazia">Nenhum item pendente para pegar.</div>';
+        return;
+      }
+
+      listaVisivel.forEach(item => {
+        const card = document.createElement('div');
+        card.className = item.pego ? 'item-card pego' : 'item-card';
+
+        const linha = document.createElement('div');
+        linha.className = 'item-linha-unica';
+
+        const spanNome = document.createElement('span');
+        spanNome.className = 'item-nome';
+        spanNome.textContent = item.nome;
+
+        const controles = document.createElement('div');
+        controles.className = 'qtd-controles';
+        const btnMenos = document.createElement('button');
+        btnMenos.type = 'button';
+        btnMenos.className = 'btn-qtd';
+        btnMenos.textContent = '-';
+        btnMenos.onclick = () => alterarQtdAtiva(item.id, -1);
+        const spanQtd = document.createElement('span');
+        spanQtd.className = 'qtd-valor';
+        spanQtd.textContent = item.qtd || 1;
+        const btnMais = document.createElement('button');
+        btnMais.type = 'button';
+        btnMais.className = 'btn-qtd';
+        btnMais.textContent = '+';
+        btnMais.onclick = () => alterarQtdAtiva(item.id, 1);
+        controles.append(btnMenos, spanQtd, btnMais);
+
+        const valorBox = document.createElement('div');
+        valorBox.className = 'valor-controles';
+        const btnValMenos = document.createElement('button');
+        btnValMenos.type = 'button';
+        btnValMenos.className = 'btn-valor-passo';
+        btnValMenos.textContent = '-';
+        btnValMenos.onclick = () => ajustarValorDireto(item.id, -1);
+        const spanValor = document.createElement('span');
+        spanValor.className = 'tag-valor-texto';
+        spanValor.textContent = formatarMoedaCurta(item.valorUnit || 0);
+        const btnValMais = document.createElement('button');
+        btnValMais.type = 'button';
+        btnValMais.className = 'btn-valor-passo';
+        btnValMais.textContent = '+';
+        btnValMais.onclick = () => ajustarValorDireto(item.id, 1);
+        valorBox.append(btnValMenos, spanValor, btnValMais);
+
+        const btnAcao = document.createElement('button');
+        btnAcao.type = 'button';
+        btnAcao.className = item.pego ? 'btn-voltar-item' : 'btn-status';
+        btnAcao.textContent = item.pego ? '↩' : 'OK';
+        btnAcao.onclick = () => alternarPegoAtiva(item.id);
+
+        const btnEditar = document.createElement('button');
+        btnEditar.type = 'button';
+        btnEditar.className = 'btn-icone';
+        btnEditar.textContent = '✏️';
+        btnEditar.onclick = () => iniciarEdicaoAtiva(item.id);
+
+        const btnLixeira = document.createElement('button');
+        btnLixeira.type = 'button';
+        btnLixeira.className = 'btn-icone';
+        btnLixeira.textContent = '🗑';
+        btnLixeira.onclick = () => excluirItemAtiva(item.id);
+
+        linha.append(spanNome, controles, valorBox, btnAcao, btnEditar, btnLixeira);
+        card.appendChild(linha);
+
+        if (editandoAtivaId === item.id) {
+          const editBox = document.createElement('div');
+          editBox.className = 'edit-box';
+
+          const inputNome = document.createElement('input');
+          inputNome.type = 'text';
+          inputNome.id = `edit-ativa-nome-${item.id}`;
+          inputNome.className = 'input-item';
+          inputNome.value = rascunhoAtivaNome;
+          inputNome.oninput = (e) => { rascunhoAtivaNome = e.target.value; };
+
+          const linhaEdit = document.createElement('div');
+          linhaEdit.className = 'edit-linha';
+          linhaEdit.innerHTML = `
+            <div class="base-picker">
+              <span class="base-picker-label">Qtd</span>
+              <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(-1)">-</button>
+              <span class="base-picker-valor">${rascunhoAtivaQtd}</span>
+              <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(1)">+</button>
+            </div>
+            <input type="number" step="0.01" min="0" id="edit-ativa-valor-${item.id}" class="input-valor-edit" value="${rascunhoAtivaValor}" placeholder="Valor R$" />
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-salvar-edit" onclick="salvarEdicaoAtiva(${item.id})">Salvar</button>
+              <button type="button" class="btn-cancelar-edit" onclick="cancelarEdicaoAtiva()">Cancelar</button>
+            </div>
+          `;
+          editBox.append(inputNome, linhaEdit);
+          card.appendChild(editBox);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('input-novo-item').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') adicionarItem();
+    });
+    document.getElementById('input-ativa-item').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') adicionarItemAtiva();
+    });
+    document.getElementById('input-nome-lista').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') confirmarNovaLista();
+    });
+
+    // Botão temporário para importar a Lista 23/12
+    (function () {
+      const ID_LISTA_2312 = 'lista_23_12_2026';
+      const ITENS_2312 = [
+        { nome: 'Arroz 2kg', qtd: 1 },
+        { nome: 'Açúcar 2kg', qtd: 1 },
+        { nome: 'Óleo', qtd: 3 },
+        { nome: 'Trigo', qtd: 1 },
+        { nome: 'Leite', qtd: 4 },
+        { nome: 'Leite condensado', qtd: 4 },
+        { nome: 'Extrato de tomate', qtd: 2 },
+        { nome: 'Milho', qtd: 3 },
+        { nome: 'Coco ralado', qtd: 1 },
+        { nome: 'Papel toalha', qtd: 1 },
+        { nome: 'Sal', qtd: 1 },
+        { nome: 'Café', qtd: 2 },
+        { nome: 'Refrigerante', qtd: 1 },
+        { nome: 'Papel higiênico', qtd: 1 },
+        { nome: 'Sabonete', qtd: 6 },
+        { nome: 'Pasta de dente', qtd: 2 },
+        { nome: 'Bom ar', qtd: 1 },
+        { nome: 'Enxaguante bucal', qtd: 1 },
+        { nome: 'Leite em pó', qtd: 1 },
+        { nome: 'Batata palha', qtd: 1 },
+        { nome: 'Mussarela', qtd: 1 },
+        { nome: 'Pão de forma', qtd: 1 },
+        { nome: 'Cloro grande', qtd: 1 },
+        { nome: 'Manteiga', qtd: 1 },
+        { nome: 'Margarina', qtd: 1 },
+        { nome: 'Requeijão', qtd: 1 },
+        { nome: 'Sabão em pó', qtd: 1 },
+        { nome: 'Amaciante bom', qtd: 2 },
+        { nome: 'Amaciante ruim grande', qtd: 1 },
+        { nome: 'Detergente', qtd: 4 },
+        { nome: 'Detergente grande', qtd: 1 },
+        { nome: 'Pedra de vaso', qtd: 3 },
+        { nome: 'Catchup', qtd: 1 },
+        { nome: 'Desodorante', qtd: 1 },
+        { nome: 'Escova de dente', qtd: 1 },
+        { nome: 'Cotonete', qtd: 1 },
+        { nome: 'Veja', qtd: 4 },
+        { nome: 'Pinho sol pequeno', qtd: 1 },
+        { nome: 'Pipoca', qtd: 1 },
+        { nome: 'Farinha', qtd: 1 },
+        { nome: 'Saco de lixo', qtd: 1 },
+        { nome: 'Plástico filme', qtd: 1 },
+        { nome: 'Papel alumínio', qtd: 1 },
+        { nome: 'Bacon', qtd: 1 },
+        { nome: 'Sardinha', qtd: 1 },
+        { nome: 'Ovos', qtd: 1 },
+        { nome: 'Bis', qtd: 1 },
+        { nome: 'Barra de Chocolate', qtd: 1 },
+        { nome: 'Nutella', qtd: 1 }
+      ];
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '+ Criar Lista 23/12';
+      btn.style.cssText = 'position:fixed;top:10px;left:12px;z-index:70;padding:5px 10px;border-radius:999px;border:2px solid #ff6b00;background:#ff6b00;color:#fff;font-size:0.72rem;font-weight:700;cursor:pointer;';
+
+      btn.onclick = function () {
+        if (listasCriadas.some(l => l.id === ID_LISTA_2312)) {
+          listaAtivaId = ID_LISTA_2312;
+          abrirTela('tela-lista-ativa');
+          return;
+        }
+
+        const novaLista = {
+          id: ID_LISTA_2312,
+          nome: 'Lista 23/12',
+          criadaEm: new Date().toISOString(),
+          itens: ITENS_2312.map((it, idx) => ({
+            id: `item_2312_${idx}`,
+            nome: it.nome,
+            qtdBase: it.qtd,
+            qtd: it.qtd,
+            valorUnit: memoriaPrecos[normalizarChaveItem(it.nome)] || 0,
+            pego: false
+          }))
+        };
+
+        listasCriadas.unshift(novaLista);
+        listaAtivaId = ID_LISTA_2312;
+        subAbaAtiva = 'a-pegar';
+        salvarDados();
+        abrirTela('tela-lista-ativa');
+        btn.remove();
       };
 
-      listasCriadas.unshift(novaLista);
-      listaAtivaId = ID_LISTA_2312;
-      subAbaAtiva = 'a-pegar';
-      salvarDados();
-      abrirTela('tela-lista-ativa');
-      btn.remove();
-    };
+      document.body.appendChild(btn);
+    })();
 
-    document.body.appendChild(btn);
-  })();
-</script>
+    setInterval(() => {
+      if (document.visibilityState === 'visible') puxarNuvem(true);
+    }, 5000);
+
+    renderizarTelaAtual();
+    abrirTela(telaAtual);
+    puxarNuvem(true);
+  </script>
+</body>
+</html>
