@@ -19,7 +19,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 64px 10px 100px;
+      padding: 64px 10px 105px;
     }
 
     .tela {
@@ -49,13 +49,14 @@
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       color: #0f3b73;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       text-align: center;
+      word-break: break-word;
     }
 
     /* Menu Inicial */
@@ -68,8 +69,8 @@
     }
 
     .btn {
-      padding: 16px 24px;
-      font-size: 1rem;
+      padding: 15px 20px;
+      font-size: 0.95rem;
       font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -120,6 +121,7 @@
       border: 2px solid #0f3b73;
       border-radius: 10px;
       outline: none;
+      background-color: #ffffff;
     }
 
     .input-item::placeholder {
@@ -207,6 +209,11 @@
       background-color: #fff6f0;
     }
 
+    .item-card.pego {
+      border-color: #0f3b73;
+      background-color: #eef4fb;
+    }
+
     .item-linha-unica {
       display: flex;
       align-items: center;
@@ -230,6 +237,11 @@
     .item-card.falta .tag-base,
     .item-card.falta .qtd-valor {
       color: #ff6b00;
+    }
+
+    .item-card.pego .item-nome {
+      text-decoration: line-through;
+      opacity: 0.8;
     }
 
     .tag-base {
@@ -283,6 +295,19 @@
       color: #0f3b73;
     }
 
+    .tag-valor {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0f3b73;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1.5px solid #0f3b73;
+      background-color: #ffffff;
+      cursor: pointer;
+    }
+
     .btn-status {
       padding: 5px 7px;
       font-size: 0.68rem;
@@ -330,6 +355,17 @@
       flex-wrap: wrap;
     }
 
+    .input-valor-edit {
+      width: 120px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 8px;
+      background-color: #ffffff;
+    }
+
     .btn-salvar-edit {
       padding: 7px 11px;
       border-radius: 8px;
@@ -354,25 +390,7 @@
       cursor: pointer;
     }
 
-    /* Rodapé */
-    .rodape-relatorio {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background-color: #ffffff;
-      border-top: 2px solid #0f3b73;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .rodape-relatorio .btn {
-      width: 100%;
-      max-width: 480px;
-      padding: 14px 20px;
-    }
-
+    /* Relatório e botão de nova lista */
     .aviso-relatorio {
       width: 100%;
       margin-top: 16px;
@@ -392,6 +410,123 @@
       letter-spacing: 1px;
       margin-bottom: 6px;
     }
+
+    .btn-nova-lista-relatorio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* Resumo na tela da lista criada */
+    .resumo-lista {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #eef4fb;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .resumo-lista .total-destaque {
+      color: #ff6b00;
+      font-size: 1rem;
+    }
+
+    /* Cards de Listas Criadas */
+    .lista-salva-card {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .lista-salva-info {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .lista-salva-nome {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f3b73;
+    }
+
+    .lista-salva-meta {
+      font-size: 0.78rem;
+      color: #557096;
+      margin-top: 2px;
+    }
+
+    /* Rodapé */
+    .rodape-relatorio {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-top: 2px solid #0f3b73;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .rodape-stack {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rodape-stack .btn {
+      padding: 12px 16px;
+    }
+
+    /* Modal simples para nomear a lista */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 59, 115, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background-color: #ffffff;
+      border: 2px solid #0f3b73;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-acoes {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
   </style>
 </head>
 <body>
@@ -401,8 +536,8 @@
     <h1>Compras</h1>
     <div class="menu">
       <button class="btn btn-azul" onclick="abrirTela('tela-lista-completa')">Lista Completa</button>
-      <button class="btn btn-laranja">Iniciar Lista</button>
-      <button class="btn btn-branco">Listas Criadas</button>
+      <button class="btn btn-laranja" onclick="abrirUltimaListaOuCriadas()">Iniciar Lista</button>
+      <button class="btn btn-branco" onclick="abrirTela('tela-listas-criadas')">Listas Criadas</button>
     </div>
   </div>
 
@@ -429,22 +564,77 @@
     <div id="box-relatorio" class="aviso-relatorio oculta"></div>
 
     <div class="rodape-relatorio">
-      <button class="btn btn-laranja" onclick="gerarRelatorio()">
-        Gerar Relatório (<span id="qtd-faltando">0</span>)
-      </button>
+      <div class="rodape-stack">
+        <button class="btn btn-laranja" onclick="gerarRelatorio()">
+          Gerar Relatório (<span id="qtd-faltando">0</span>)
+        </button>
+        <button class="btn btn-azul" onclick="abrirModalNovaLista()">
+          Gerar Nova Lista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA LISTAS CRIADAS -->
+  <div id="tela-listas-criadas" class="tela oculta">
+    <button class="btn-voltar" onclick="abrirTela('tela-inicial')">← Voltar</button>
+    <h1>Listas Criadas</h1>
+    <div id="listas-criadas-conteudo" class="lista-container"></div>
+  </div>
+
+  <!-- TELA LISTA ATIVA (CRIADA A PARTIR DO RELATÓRIO) -->
+  <div id="tela-lista-ativa" class="tela oculta">
+    <button class="btn-voltar" onclick="abrirTela('tela-listas-criadas')">← Listas Criadas</button>
+    <h1 id="titulo-lista-ativa">Lista</h1>
+
+    <div class="resumo-lista">
+      <span id="resumo-pegos">Pegos: 0 / 0</span>
+      <span>Total: <strong id="resumo-total" class="total-destaque">R$ 0,00</strong></span>
+    </div>
+
+    <div id="lista-ativa-conteudo" class="lista-container"></div>
+  </div>
+
+  <!-- MODAL NOMEAR NOVA LISTA -->
+  <div id="modal-nova-lista" class="modal-backdrop oculta">
+    <div class="modal-box">
+      <div class="modal-titulo">Nome da nova lista</div>
+      <input type="text" id="input-nome-lista" class="input-item" placeholder="Ex: Mercado 12/2026" />
+      <div class="modal-acoes">
+        <button type="button" class="btn-cancelar-edit" onclick="fecharModalNovaLista()">Cancelar</button>
+        <button type="button" class="btn-salvar-edit" onclick="confirmarNovaLista()">Criar Lista</button>
+      </div>
     </div>
   </div>
 
   <script>
     let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
+    let listasCriadas = JSON.parse(localStorage.getItem('compras_listas_criadas')) || [];
+    let listaAtivaId = localStorage.getItem('compras_lista_ativa_id') || null;
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
+
     let baseCadastro = 1;
     let editandoId = null;
     let rascunhoNome = '';
     let rascunhoBase = 1;
 
+    let editandoAtivaId = null;
+    let rascunhoAtivaNome = '';
+    let rascunhoAtivaValor = 0;
+
+    function formatarMoeda(valor) {
+      return (Number(valor) || 0).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
+    }
+
     function salvarDados() {
       localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
+      localStorage.setItem('compras_listas_criadas', JSON.stringify(listasCriadas));
+      if (listaAtivaId) {
+        localStorage.setItem('compras_lista_ativa_id', listaAtivaId);
+      }
     }
 
     function abrirTela(idTela) {
@@ -453,6 +643,20 @@
       telaAtual = idTela;
       localStorage.setItem('compras_tela_atual', idTela);
       window.scrollTo(0, 0);
+
+      if (idTela === 'tela-listas-criadas') renderizarListasCriadas();
+      if (idTela === 'tela-lista-ativa') renderizarListaAtiva();
+    }
+
+    function abrirUltimaListaOuCriadas() {
+      if (listasCriadas.length === 0) {
+        abrirTela('tela-listas-criadas');
+        return;
+      }
+      if (!listaAtivaId || !listasCriadas.some(l => l.id === listaAtivaId)) {
+        listaAtivaId = listasCriadas[0].id;
+      }
+      abrirTela('tela-lista-ativa');
     }
 
     function alterarBaseCadastro(delta) {
@@ -489,8 +693,7 @@
       const item = itens.find(i => i.id === id);
       if (!item) return;
 
-      const comprar = item.qtdComprar ?? 0;
-      item.qtdComprar = Math.max(0, comprar + delta);
+      item.qtdComprar = Math.max(0, (item.qtdComprar ?? 0) + delta);
       salvarDados();
       renderizarLista();
     }
@@ -573,7 +776,6 @@
           const tagBase = document.createElement('span');
           tagBase.className = 'tag-base';
           tagBase.textContent = `B:${base}`;
-          tagBase.title = `Quantidade base: ${base}`;
 
           const controles = document.createElement('div');
           controles.className = 'qtd-controles';
@@ -604,13 +806,11 @@
           const btnEditar = document.createElement('button');
           btnEditar.className = 'btn-icone';
           btnEditar.textContent = '✏️';
-          btnEditar.title = 'Editar item';
           btnEditar.onclick = () => iniciarEdicao(item.id);
 
           const btnLixeira = document.createElement('button');
           btnLixeira.className = 'btn-icone';
           btnLixeira.textContent = '🗑';
-          btnLixeira.title = 'Excluir item';
           btnLixeira.onclick = () => excluirItem(item.id);
 
           linha.appendChild(spanNome);
@@ -678,8 +878,12 @@
       document.getElementById('qtd-faltando').textContent = faltando;
     }
 
+    function obterItensRelatorio() {
+      return itens.filter(i => !i.tenho && (i.qtdComprar ?? 0) > 0);
+    }
+
     function gerarRelatorio() {
-      const paraRelatorio = itens.filter(i => !i.tenho && (i.qtdComprar ?? 0) > 0);
+      const paraRelatorio = obterItensRelatorio();
       const box = document.getElementById('box-relatorio');
 
       if (paraRelatorio.length === 0) {
@@ -690,15 +894,340 @@
           const comprar = i.qtdComprar ?? 0;
           return `${i.nome}: comprar ${comprar}x (base ${base})`;
         });
-        box.innerHTML = `<strong>Itens para comprar (${paraRelatorio.length})</strong>${linhas.join('<br>')}`;
+        box.innerHTML = `
+          <strong>Itens para comprar (${paraRelatorio.length})</strong>
+          ${linhas.join('<br>')}
+          <button type="button" class="btn btn-azul btn-nova-lista-relatorio" onclick="abrirModalNovaLista()">
+            Gerar Nova Lista a partir deste Relatório
+          </button>
+        `;
       }
 
       localStorage.setItem('compras_relatorio', JSON.stringify(paraRelatorio));
       box.classList.remove('oculta');
     }
 
+    function abrirModalNovaLista() {
+      const baseRelatorio = obterItensRelatorio();
+      if (baseRelatorio.length === 0) {
+        alert('Marque ao menos um item como "Falta" e ajuste a quantidade (> 0) antes de gerar uma nova lista.');
+        return;
+      }
+
+      const hoje = new Date();
+      const sugestao = `Lista ${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+      const input = document.getElementById('input-nome-lista');
+      input.value = sugestao;
+      document.getElementById('modal-nova-lista').classList.remove('oculta');
+      input.focus();
+      input.select();
+    }
+
+    function fecharModalNovaLista() {
+      document.getElementById('modal-nova-lista').classList.add('oculta');
+    }
+
+    function confirmarNovaLista() {
+      const input = document.getElementById('input-nome-lista');
+      const nomeLista = input.value.trim();
+      if (!nomeLista) return;
+
+      const baseRelatorio = obterItensRelatorio();
+      const novaLista = {
+        id: 'lista_' + Date.now(),
+        nome: nomeLista,
+        criadaEm: new Date().toISOString(),
+        itens: baseRelatorio.map(item => ({
+          id: item.id + '_' + Math.floor(Math.random() * 1000),
+          nome: item.nome,
+          qtdBase: item.qtdBase ?? 1,
+          qtd: item.qtdComprar ?? 1,
+          valorUnit: 0,
+          pego: false
+        }))
+      };
+
+      listasCriadas.unshift(novaLista);
+      listaAtivaId = novaLista.id;
+      editandoAtivaId = null;
+      salvarDados();
+      fecharModalNovaLista();
+      abrirTela('tela-lista-ativa');
+    }
+
+    function renderizarListasCriadas() {
+      const container = document.getElementById('listas-criadas-conteudo');
+      container.innerHTML = '';
+
+      if (listasCriadas.length === 0) {
+        container.innerHTML = '<div class="lista-vazia">Nenhuma lista criada ainda. Gere um relatório na Lista Completa.</div>';
+        return;
+      }
+
+      listasCriadas.forEach(lista => {
+        const total = lista.itens.reduce((acc, it) => acc + ((it.qtd || 0) * (it.valorUnit || 0)), 0);
+        const pegos = lista.itens.filter(it => it.pego).length;
+
+        const card = document.createElement('div');
+        card.className = 'lista-salva-card';
+
+        const info = document.createElement('div');
+        info.className = 'lista-salva-info';
+        info.onclick = () => {
+          listaAtivaId = lista.id;
+          editandoAtivaId = null;
+          salvarDados();
+          abrirTela('tela-lista-ativa');
+        };
+
+        const nome = document.createElement('div');
+        nome.className = 'lista-salva-nome';
+        nome.textContent = lista.nome;
+
+        const meta = document.createElement('div');
+        meta.className = 'lista-salva-meta';
+        meta.textContent = `${pegos}/${lista.itens.length} pegos • Total: ${formatarMoeda(total)}`;
+
+        info.appendChild(nome);
+        info.appendChild(meta);
+
+        const btnExcluir = document.createElement('button');
+        btnExcluir.className = 'btn-icone';
+        btnExcluir.textContent = '🗑';
+        btnExcluir.onclick = () => excluirListaCriada(lista.id);
+
+        card.appendChild(info);
+        card.appendChild(btnExcluir);
+        container.appendChild(card);
+      });
+    }
+
+    function excluirListaCriada(id) {
+      listasCriadas = listasCriadas.filter(l => l.id !== id);
+      if (listaAtivaId === id) {
+        listaAtivaId = listasCriadas[0]?.id || null;
+      }
+      salvarDados();
+      renderizarListasCriadas();
+    }
+
+    function getListaAtiva() {
+      return listasCriadas.find(l => l.id === listaAtivaId) || null;
+    }
+
+    function alterarQtdAtiva(itemId, delta) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      const item = lista.itens.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.qtd = Math.max(1, (item.qtd || 1) + delta);
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function alternarPegoAtiva(itemId) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      const item = lista.itens.find(i => i.id === itemId);
+      if (!item) return;
+
+      item.pego = !item.pego;
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function excluirItemAtiva(itemId) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      lista.itens = lista.itens.filter(i => i.id !== itemId);
+      if (editandoAtivaId === itemId) editandoAtivaId = null;
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function iniciarEdicaoAtiva(itemId) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      const item = lista.itens.find(i => i.id === itemId);
+      if (!item) return;
+
+      editandoAtivaId = itemId;
+      rascunhoAtivaNome = item.nome;
+      rascunhoAtivaValor = item.valorUnit || 0;
+      renderizarListaAtiva();
+    }
+
+    function salvarEdicaoAtiva(itemId) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      const item = lista.itens.find(i => i.id === itemId);
+      if (!item) return;
+
+      const inputNome = document.getElementById(`edit-ativa-nome-${itemId}`);
+      const inputValor = document.getElementById(`edit-ativa-valor-${itemId}`);
+
+      const nome = inputNome ? inputNome.value.trim() : item.nome;
+      const valor = inputValor ? Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0) : item.valorUnit;
+
+      if (!nome) return;
+
+      item.nome = nome;
+      item.valorUnit = valor;
+      editandoAtivaId = null;
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
+    function cancelarEdicaoAtiva() {
+      editandoAtivaId = null;
+      renderizarListaAtiva();
+    }
+
+    function renderizarListaAtiva() {
+      const lista = getListaAtiva();
+      const titulo = document.getElementById('titulo-lista-ativa');
+      const container = document.getElementById('lista-ativa-conteudo');
+
+      if (!lista) {
+        titulo.textContent = 'Lista';
+        container.innerHTML = '<div class="lista-vazia">Nenhuma lista selecionada.</div>';
+        return;
+      }
+
+      titulo.textContent = lista.nome;
+      container.innerHTML = '';
+
+      const pegos = lista.itens.filter(i => i.pego).length;
+      const total = lista.itens.reduce((acc, i) => acc + ((i.qtd || 0) * (i.valorUnit || 0)), 0);
+
+      document.getElementById('resumo-pegos').textContent = `Pegos: ${pegos} / ${lista.itens.length}`;
+      document.getElementById('resumo-total').textContent = formatarMoeda(total);
+
+      if (lista.itens.length === 0) {
+        container.innerHTML = '<div class="lista-vazia">Esta lista está vazia.</div>';
+        return;
+      }
+
+      lista.itens.forEach(item => {
+        const card = document.createElement('div');
+        card.className = item.pego ? 'item-card pego' : 'item-card';
+
+        const linha = document.createElement('div');
+        linha.className = 'item-linha-unica';
+
+        const spanNome = document.createElement('span');
+        spanNome.className = 'item-nome';
+        spanNome.textContent = item.nome;
+
+        const controles = document.createElement('div');
+        controles.className = 'qtd-controles';
+
+        const btnMenos = document.createElement('button');
+        btnMenos.className = 'btn-qtd';
+        btnMenos.textContent = '-';
+        btnMenos.onclick = () => alterarQtdAtiva(item.id, -1);
+
+        const spanQtd = document.createElement('span');
+        spanQtd.className = 'qtd-valor';
+        spanQtd.textContent = item.qtd || 1;
+
+        const btnMais = document.createElement('button');
+        btnMais.className = 'btn-qtd';
+        btnMais.textContent = '+';
+        btnMais.onclick = () => alterarQtdAtiva(item.id, 1);
+
+        controles.appendChild(btnMenos);
+        controles.appendChild(spanQtd);
+        controles.appendChild(btnMais);
+
+        const tagValor = document.createElement('button');
+        tagValor.type = 'button';
+        tagValor.className = 'tag-valor';
+        tagValor.textContent = formatarMoeda(item.valorUnit || 0);
+        tagValor.title = 'Editar valor unitário';
+        tagValor.onclick = () => iniciarEdicaoAtiva(item.id);
+
+        const btnStatus = document.createElement('button');
+        btnStatus.className = 'btn-status';
+        btnStatus.textContent = item.pego ? 'Pego' : 'OK';
+        btnStatus.onclick = () => alternarPegoAtiva(item.id);
+
+        const btnEditar = document.createElement('button');
+        btnEditar.className = 'btn-icone';
+        btnEditar.textContent = '✏️';
+        btnEditar.onclick = () => iniciarEdicaoAtiva(item.id);
+
+        const btnLixeira = document.createElement('button');
+        btnLixeira.className = 'btn-icone';
+        btnLixeira.textContent = '🗑';
+        btnLixeira.onclick = () => excluirItemAtiva(item.id);
+
+        linha.appendChild(spanNome);
+        linha.appendChild(controles);
+        linha.appendChild(tagValor);
+        linha.appendChild(btnStatus);
+        linha.appendChild(btnEditar);
+        linha.appendChild(btnLixeira);
+        card.appendChild(linha);
+
+        if (editandoAtivaId === item.id) {
+          const editBox = document.createElement('div');
+          editBox.className = 'edit-box';
+
+          const inputNome = document.createElement('input');
+          inputNome.type = 'text';
+          inputNome.id = `edit-ativa-nome-${item.id}`;
+          inputNome.className = 'input-item';
+          inputNome.value = rascunhoAtivaNome;
+
+          const linhaEdit = document.createElement('div');
+          linhaEdit.className = 'edit-linha';
+
+          const inputValor = document.createElement('input');
+          inputValor.type = 'number';
+          inputValor.step = '0.01';
+          inputValor.min = '0';
+          inputValor.id = `edit-ativa-valor-${item.id}`;
+          inputValor.className = 'input-valor-edit';
+          inputValor.value = rascunhoAtivaValor;
+          inputValor.placeholder = 'Valor R$';
+
+          const botoes = document.createElement('div');
+          botoes.style.display = 'flex';
+          botoes.style.gap = '6px';
+
+          const btnSalvar = document.createElement('button');
+          btnSalvar.className = 'btn-salvar-edit';
+          btnSalvar.textContent = 'Salvar';
+          btnSalvar.onclick = () => salvarEdicaoAtiva(item.id);
+
+          const btnCancelar = document.createElement('button');
+          btnCancelar.className = 'btn-cancelar-edit';
+          btnCancelar.textContent = 'Cancelar';
+          btnCancelar.onclick = cancelarEdicaoAtiva;
+
+          botoes.appendChild(btnSalvar);
+          botoes.appendChild(btnCancelar);
+
+          linhaEdit.appendChild(inputValor);
+          linhaEdit.appendChild(botoes);
+
+          editBox.appendChild(inputNome);
+          editBox.appendChild(linhaEdit);
+          card.appendChild(editBox);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
     document.getElementById('input-novo-item').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') adicionarItem();
+    });
+
+    document.getElementById('input-nome-lista').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') confirmarNovaLista();
     });
 
     renderizarLista();
