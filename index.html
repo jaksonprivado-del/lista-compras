@@ -19,12 +19,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 70px 16px 100px;
+      padding: 70px 14px 105px;
     }
 
     .tela {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -34,7 +34,6 @@
       display: none !important;
     }
 
-    /* Botão Voltar */
     .btn-voltar {
       align-self: flex-start;
       background: none;
@@ -47,10 +46,6 @@
       cursor: pointer;
       margin-bottom: 16px;
       padding: 6px 0;
-    }
-
-    .btn-voltar:active {
-      opacity: 0.6;
     }
 
     h1 {
@@ -106,18 +101,20 @@
       border: 2px solid #0f3b73;
     }
 
-    /* Adicionar item */
+    /* Formulário de cadastro sem teclado numérico */
     .form-add {
       display: flex;
+      flex-wrap: wrap;
       width: 100%;
-      gap: 6px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 22px;
+      align-items: center;
     }
 
     .input-item {
-      flex: 1;
+      flex: 1 1 180px;
       min-width: 0;
-      padding: 12px 12px;
+      padding: 12px;
       font-size: 1rem;
       color: #0f3b73;
       border: 2px solid #0f3b73;
@@ -125,26 +122,58 @@
       outline: none;
     }
 
-    .input-qtd {
-      width: 64px;
-      padding: 12px 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-align: center;
-      color: #0f3b73;
-      border: 2px solid #0f3b73;
-      border-radius: 10px;
-      outline: none;
-    }
-
-    .input-item::placeholder,
-    .input-qtd::placeholder {
+    .input-item::placeholder {
       color: #7c96b8;
     }
 
+    .base-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .base-picker-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-right: 2px;
+    }
+
+    .btn-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 2px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-mini:active {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .base-picker-valor {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
     .btn-add {
-      padding: 12px 14px;
-      font-size: 0.85rem;
+      padding: 12px 16px;
+      font-size: 0.9rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -155,11 +184,7 @@
       cursor: pointer;
     }
 
-    .btn-add:active {
-      transform: scale(0.97);
-    }
-
-    /* Lista de itens */
+    /* Lista */
     .lista-container {
       width: 100%;
       display: flex;
@@ -176,10 +201,9 @@
 
     .item-linha {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
       border: 2px solid #0f3b73;
       border-radius: 10px;
       background-color: #ffffff;
@@ -190,33 +214,81 @@
       background-color: #fff6f0;
     }
 
+    .item-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .item-nome {
       flex: 1;
-      min-width: 0;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 700;
       color: #0f3b73;
       word-break: break-word;
     }
 
-    /* Bloco central de quantidade */
+    .item-acoes-topo {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-status {
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #0f3b73;
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .item-linha.falta .btn-status {
+      border-color: #ff6b00;
+      background-color: #ff6b00;
+    }
+
+    .btn-icone {
+      padding: 5px 8px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+    }
+
+    .item-base-baixo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 59, 115, 0.25);
+    }
+
     .qtd-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      flex-shrink: 0;
     }
 
     .qtd-label {
-      font-size: 0.6rem;
+      font-size: 0.62rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #0f3b73;
     }
 
-    .item-linha.falta .qtd-label {
+    .item-linha.falta .qtd-label,
+    .item-linha.falta .qtd-valor,
+    .item-linha.falta .base-fixa {
       color: #ff6b00;
     }
 
@@ -227,15 +299,14 @@
     }
 
     .btn-qtd {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
       border: 2px solid #0f3b73;
       background-color: #ffffff;
       color: #0f3b73;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
-      line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -247,70 +318,67 @@
       color: #ff6b00;
     }
 
-    .btn-qtd:active {
-      background-color: #0f3b73;
-      color: #ffffff;
-    }
-
-    .item-linha.falta .btn-qtd:active {
-      background-color: #ff6b00;
-      color: #ffffff;
-    }
-
     .qtd-valor {
       min-width: 22px;
       text-align: center;
-      font-size: 0.95rem;
       font-weight: 700;
-      color: #0f3b73;
     }
 
-    .item-linha.falta .qtd-valor {
-      color: #ff6b00;
-    }
-
-    .item-acoes {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-status {
-      padding: 6px 10px;
-      font-size: 0.75rem;
+    .base-fixa {
+      text-align: right;
+      font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+    }
+
+    .base-fixa span {
+      display: block;
+      font-size: 0.62rem;
+      opacity: 0.8;
+    }
+
+    /* Barra de edição rápida */
+    .edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 2px solid #0f3b73;
+    }
+
+    .edit-linha {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-salvar-edit {
+      padding: 8px 12px;
       border-radius: 8px;
-      cursor: pointer;
       border: 2px solid #0f3b73;
       background-color: #0f3b73;
       color: #ffffff;
-    }
-
-    .item-linha.falta .btn-status {
-      border-color: #ff6b00;
-      background-color: #ff6b00;
-      color: #ffffff;
-    }
-
-    .btn-lixeira {
-      padding: 6px 8px;
-      font-size: 0.95rem;
-      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
       cursor: pointer;
+    }
+
+    .btn-cancelar-edit {
+      padding: 8px 12px;
+      border-radius: 8px;
       border: 2px solid #0f3b73;
       background-color: #ffffff;
       color: #0f3b73;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    .btn-lixeira:active {
-      background-color: #0f3b73;
-      color: #ffffff;
-    }
-
-    /* Barra fixa inferior para gerar relatório */
+    /* Rodapé */
     .rodape-relatorio {
       position: fixed;
       bottom: 0;
@@ -318,18 +386,17 @@
       width: 100%;
       background-color: #ffffff;
       border-top: 2px solid #0f3b73;
-      padding: 14px 20px;
+      padding: 14px 16px;
       display: flex;
       justify-content: center;
     }
 
     .rodape-relatorio .btn {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       padding: 14px 20px;
     }
 
-    /* Caixa simples de aviso do relatório */
     .aviso-relatorio {
       width: 100%;
       margin-top: 20px;
@@ -356,7 +423,6 @@
   <!-- TELA INICIAL -->
   <div id="tela-inicial" class="tela">
     <h1>Compras</h1>
-
     <div class="menu">
       <button class="btn btn-azul" onclick="abrirTela('tela-lista-completa')">Lista Completa</button>
       <button class="btn btn-laranja">Iniciar Lista</button>
@@ -370,9 +436,16 @@
     <h1>Lista Completa</h1>
 
     <div class="form-add">
-      <input type="text" id="input-novo-item" class="input-item" placeholder="Digite um item..." />
-      <input type="number" id="input-nova-qtd" class="input-qtd" placeholder="Qtd" min="1" value="1" />
-      <button class="btn-add" onclick="adicionarItem()">Add</button>
+      <input type="text" id="input-novo-item" class="input-item" placeholder="Digite o item..." />
+
+      <div class="base-picker">
+        <span class="base-picker-label">Qtd Base</span>
+        <button type="button" class="btn-mini" onclick="alterarBaseCadastro(-1)">-</button>
+        <span id="valor-base-cadastro" class="base-picker-valor">1</span>
+        <button type="button" class="btn-mini" onclick="alterarBaseCadastro(1)">+</button>
+      </div>
+
+      <button type="button" class="btn-add" onclick="adicionarItem()">Add</button>
     </div>
 
     <div id="lista-conteudo" class="lista-container"></div>
@@ -389,6 +462,10 @@
   <script>
     let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
+    let baseCadastro = 1;
+    let editandoId = null;
+    let rascunhoNome = '';
+    let rascunhoBase = 1;
 
     function salvarDados() {
       localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
@@ -402,51 +479,104 @@
       window.scrollTo(0, 0);
     }
 
+    function alterarBaseCadastro(delta) {
+      baseCadastro = Math.max(1, baseCadastro + delta);
+      document.getElementById('valor-base-cadastro').textContent = baseCadastro;
+    }
+
     function adicionarItem() {
       const inputNome = document.getElementById('input-novo-item');
-      const inputQtd = document.getElementById('input-nova-qtd');
-
       const nome = inputNome.value.trim();
-      const qtd = Math.max(1, parseInt(inputQtd.value, 10) || 1);
-
       if (!nome) return;
+
+      const base = Math.max(1, baseCadastro);
 
       itens.push({
         id: Date.now(),
         nome: nome,
-        qtd: qtd,
+        qtdBase: base,      // Fixa / não editável direto na linha
+        qtdAtual: base,     // Quantidade que você tem em casa
+        qtdComprar: 0,      // Quantidade manual que vai para o relatório
         tenho: true
       });
 
       inputNome.value = '';
-      inputQtd.value = '1';
+      baseCadastro = 1;
+      document.getElementById('valor-base-cadastro').textContent = baseCadastro;
+
       salvarDados();
       renderizarLista();
       inputNome.focus();
     }
 
-    function alterarQtd(id, delta) {
+    function alterarQtdAtual(id, delta) {
       const item = itens.find(i => i.id === id);
       if (!item) return;
 
-      const atual = item.qtd || 1;
-      item.qtd = Math.max(1, atual + delta);
+      const atual = item.qtdAtual ?? item.qtd ?? 0;
+      item.qtdAtual = Math.max(0, atual + delta);
+      salvarDados();
+      renderizarLista();
+    }
+
+    function alterarQtdComprar(id, delta) {
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+
+      const comprar = item.qtdComprar ?? 0;
+      item.qtdComprar = Math.max(0, comprar + delta);
       salvarDados();
       renderizarLista();
     }
 
     function alternarStatus(id) {
       const item = itens.find(i => i.id === id);
-      if (item) {
-        item.tenho = !item.tenho;
-        salvarDados();
-        renderizarLista();
-      }
+      if (!item) return;
+
+      item.tenho = !item.tenho;
+      salvarDados();
+      renderizarLista();
     }
 
     function excluirItem(id) {
+      if (editandoId === id) editandoId = null;
       itens = itens.filter(i => i.id !== id);
       salvarDados();
+      renderizarLista();
+    }
+
+    function iniciarEdicao(id) {
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+
+      editandoId = id;
+      rascunhoNome = item.nome;
+      rascunhoBase = item.qtdBase ?? item.qtd ?? 1;
+      renderizarLista();
+    }
+
+    function alterarRascunhoBase(delta) {
+      rascunhoBase = Math.max(1, rascunhoBase + delta);
+      renderizarLista();
+    }
+
+    function salvarEdicao(id) {
+      const input = document.getElementById(`edit-nome-${id}`);
+      const novoNome = input ? input.value.trim() : rascunhoNome.trim();
+      if (!novoNome) return;
+
+      const item = itens.find(i => i.id === id);
+      if (!item) return;
+
+      item.nome = novoNome;
+      item.qtdBase = Math.max(1, rascunhoBase);
+      editandoId = null;
+      salvarDados();
+      renderizarLista();
+    }
+
+    function cancelarEdicao() {
+      editandoId = null;
       renderizarLista();
     }
 
@@ -460,16 +590,54 @@
         boxRelatorio.classList.add('oculta');
       } else {
         itens.forEach(item => {
-          const qtd = item.qtd || 1;
+          const base = item.qtdBase ?? item.qtd ?? 1;
+          const atual = item.qtdAtual ?? base;
+          const comprar = item.qtdComprar ?? 0;
 
           const linha = document.createElement('div');
           linha.className = item.tenho ? 'item-linha' : 'item-linha falta';
+
+          // Topo
+          const topo = document.createElement('div');
+          topo.className = 'item-topo';
 
           const spanNome = document.createElement('span');
           spanNome.className = 'item-nome';
           spanNome.textContent = item.nome;
 
-          // Bloco central: QUANTIDADE + (- valor +)
+          const acoesTopo = document.createElement('div');
+          acoesTopo.className = 'item-acoes-topo';
+
+          const btnStatus = document.createElement('button');
+          btnStatus.className = 'btn-status';
+          btnStatus.textContent = item.tenho ? 'Tenho ✓' : 'Falta ✕';
+          btnStatus.onclick = () => alternarStatus(item.id);
+
+          const btnEditar = document.createElement('button');
+          btnEditar.className = 'btn-icone';
+          btnEditar.textContent = '✏️';
+          btnEditar.title = 'Editar item';
+          btnEditar.onclick = () => iniciarEdicao(item.id);
+
+          const btnLixeira = document.createElement('button');
+          btnLixeira.className = 'btn-icone';
+          btnLixeira.textContent = '🗑';
+          btnLixeira.title = 'Excluir item';
+          btnLixeira.onclick = () => excluirItem(item.id);
+
+          acoesTopo.appendChild(btnStatus);
+          acoesTopo.appendChild(btnEditar);
+          acoesTopo.appendChild(btnLixeira);
+
+          topo.appendChild(spanNome);
+          topo.appendChild(acoesTopo);
+          linha.appendChild(topo);
+
+          // Baixo: Quantidade (tem) + Comprar (manual) + Quantidade Base (fixa)
+          const baixo = document.createElement('div');
+          baixo.className = 'item-base-baixo';
+
+          // Quantidade em casa
           const qtdBox = document.createElement('div');
           qtdBox.className = 'qtd-box';
 
@@ -483,16 +651,16 @@
           const btnMenos = document.createElement('button');
           btnMenos.className = 'btn-qtd';
           btnMenos.textContent = '-';
-          btnMenos.onclick = () => alterarQtd(item.id, -1);
+          btnMenos.onclick = () => alterarQtdAtual(item.id, -1);
 
           const spanQtd = document.createElement('span');
           spanQtd.className = 'qtd-valor';
-          spanQtd.textContent = qtd;
+          spanQtd.textContent = atual;
 
           const btnMais = document.createElement('button');
           btnMais.className = 'btn-qtd';
           btnMais.textContent = '+';
-          btnMais.onclick = () => alterarQtd(item.id, 1);
+          btnMais.onclick = () => alterarQtdAtual(item.id, 1);
 
           qtdControles.appendChild(btnMenos);
           qtdControles.appendChild(spanQtd);
@@ -501,27 +669,97 @@
           qtdBox.appendChild(qtdLabel);
           qtdBox.appendChild(qtdControles);
 
-          // Ações à direita
-          const acoes = document.createElement('div');
-          acoes.className = 'item-acoes';
+          // Comprar (manual para o relatório)
+          const comprarBox = document.createElement('div');
+          comprarBox.className = 'qtd-box';
 
-          const btnStatus = document.createElement('button');
-          btnStatus.className = 'btn-status';
-          btnStatus.textContent = item.tenho ? 'Tenho ✓' : 'Falta ✕';
-          btnStatus.onclick = () => alternarStatus(item.id);
+          const comprarLabel = document.createElement('span');
+          comprarLabel.className = 'qtd-label';
+          comprarLabel.textContent = 'Comprar';
 
-          const btnLixeira = document.createElement('button');
-          btnLixeira.className = 'btn-lixeira';
-          btnLixeira.textContent = '🗑';
-          btnLixeira.title = 'Excluir';
-          btnLixeira.onclick = () => excluirItem(item.id);
+          const comprarControles = document.createElement('div');
+          comprarControles.className = 'qtd-controles';
 
-          acoes.appendChild(btnStatus);
-          acoes.appendChild(btnLixeira);
+          const btnCompMenos = document.createElement('button');
+          btnCompMenos.className = 'btn-qtd';
+          btnCompMenos.textContent = '-';
+          btnCompMenos.onclick = () => alterarQtdComprar(item.id, -1);
 
-          linha.appendChild(spanNome);
-          linha.appendChild(qtdBox);
-          linha.appendChild(acoes);
+          const spanComp = document.createElement('span');
+          spanComp.className = 'qtd-valor';
+          spanComp.textContent = comprar;
+
+          const btnCompMais = document.createElement('button');
+          btnCompMais.className = 'btn-qtd';
+          btnCompMais.textContent = '+';
+          btnCompMais.onclick = () => alterarQtdComprar(item.id, 1);
+
+          comprarControles.appendChild(btnCompMenos);
+          comprarControles.appendChild(spanComp);
+          comprarControles.appendChild(btnCompMais);
+
+          comprarBox.appendChild(comprarLabel);
+          comprarBox.appendChild(comprarControles);
+
+          // Base fixa
+          const baseFixa = document.createElement('div');
+          baseFixa.className = 'base-fixa';
+          baseFixa.innerHTML = `<span>Qtd Base</span>${base}`;
+
+          baixo.appendChild(qtdBox);
+          baixo.appendChild(comprarBox);
+          baixo.appendChild(baseFixa);
+          linha.appendChild(baixo);
+
+          // Edição inline
+          if (editandoId === item.id) {
+            const editBox = document.createElement('div');
+            editBox.className = 'edit-box';
+
+            const inputEdit = document.createElement('input');
+            inputEdit.type = 'text';
+            inputEdit.id = `edit-nome-${item.id}`;
+            inputEdit.className = 'input-item';
+            inputEdit.value = rascunhoNome;
+            inputEdit.oninput = (e) => { rascunhoNome = e.target.value; };
+
+            const linhaEdit = document.createElement('div');
+            linhaEdit.className = 'edit-linha';
+
+            const picker = document.createElement('div');
+            picker.className = 'base-picker';
+            picker.innerHTML = `
+              <span class="base-picker-label">Base</span>
+              <button type="button" class="btn-mini" onclick="alterarRascunhoBase(-1)">-</button>
+              <span class="base-picker-valor">${rascunhoBase}</span>
+              <button type="button" class="btn-mini" onclick="alterarRascunhoBase(1)">+</button>
+            `;
+
+            const botoesEdit = document.createElement('div');
+            botoesEdit.style.display = 'flex';
+            botoesEdit.style.gap = '6px';
+
+            const btnSalvar = document.createElement('button');
+            btnSalvar.className = 'btn-salvar-edit';
+            btnSalvar.textContent = 'Salvar';
+            btnSalvar.onclick = () => salvarEdicao(item.id);
+
+            const btnCancelar = document.createElement('button');
+            btnCancelar.className = 'btn-cancelar-edit';
+            btnCancelar.textContent = 'Cancelar';
+            btnCancelar.onclick = cancelarEdicao;
+
+            botoesEdit.appendChild(btnSalvar);
+            botoesEdit.appendChild(btnCancelar);
+
+            linhaEdit.appendChild(picker);
+            linhaEdit.appendChild(botoesEdit);
+
+            editBox.appendChild(inputEdit);
+            editBox.appendChild(linhaEdit);
+            linha.appendChild(editBox);
+          }
+
           container.appendChild(linha);
         });
       }
@@ -531,17 +769,22 @@
     }
 
     function gerarRelatorio() {
-      const faltando = itens.filter(i => !i.tenho);
+      const paraRelatorio = itens.filter(i => !i.tenho && (i.qtdComprar ?? 0) > 0);
       const box = document.getElementById('box-relatorio');
 
-      if (faltando.length === 0) {
-        box.innerHTML = '<strong>Relatório</strong>Nenhum item marcado como "Falta" no momento.';
+      if (paraRelatorio.length === 0) {
+        box.innerHTML = '<strong>Relatório</strong>Nenhum item marcado como "Falta" com quantidade em "Comprar" (> 0).';
       } else {
-        const nomes = faltando.map(i => `${i.nome} (${i.qtd || 1}x)`).join(', ');
-        box.innerHTML = `<strong>Itens para comprar (${faltando.length})</strong>${nomes}`;
+        const linhas = paraRelatorio.map(i => {
+          const base = i.qtdBase ?? i.qtd ?? 1;
+          const atual = i.qtdAtual ?? base;
+          const comprar = i.qtdComprar ?? 0;
+          return `${i.nome}: comprar ${comprar}x (tem ${atual} | base ${base})`;
+        });
+        box.innerHTML = `<strong>Itens para comprar (${paraRelatorio.length})</strong>${linhas.join('<br>')}`;
       }
 
-      localStorage.setItem('compras_relatorio', JSON.stringify(faltando));
+      localStorage.setItem('compras_relatorio', JSON.stringify(paraRelatorio));
       box.classList.remove('oculta');
     }
 
