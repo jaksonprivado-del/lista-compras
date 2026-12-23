@@ -300,7 +300,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 8px 9px;
+      padding: 8px 8px;
       border: 2px solid #0f3b73;
       border-radius: 10px;
       background-color: #ffffff;
@@ -319,7 +319,7 @@
     .item-linha-unica {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       width: 100%;
       min-width: 0;
     }
@@ -327,7 +327,7 @@
     .item-nome {
       flex: 1;
       min-width: 0;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #0f3b73;
       white-space: nowrap;
@@ -341,13 +341,18 @@
       color: #ff6b00;
     }
 
+    .item-card.pego .item-nome {
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+
     .tag-base {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #0f3b73;
       white-space: nowrap;
       flex-shrink: 0;
-      padding: 2px 5px;
+      padding: 2px 4px;
       border-radius: 6px;
       background-color: rgba(15, 59, 115, 0.08);
     }
@@ -364,19 +369,21 @@
     }
 
     .btn-qtd {
-      width: 22px;
-      height: 24px;
-      border-radius: 6px;
+      width: 20px;
+      height: 22px;
+      border-radius: 5px;
       border: 1.5px solid #0f3b73;
       background-color: #ffffff;
       color: #0f3b73;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
     }
 
     .item-card.falta .btn-qtd {
@@ -385,29 +392,59 @@
     }
 
     .qtd-valor {
-      min-width: 18px;
+      min-width: 16px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #0f3b73;
     }
 
-    .tag-valor {
-      font-size: 0.72rem;
+    /* Controle inline de valor na mesma linha */
+    .valor-controles {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      padding: 1px 3px;
+      border: 1.5px solid #0f3b73;
+      border-radius: 6px;
+      background-color: #ffffff;
+    }
+
+    .btn-valor-passo {
+      width: 18px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid #0f3b73;
+      background-color: #eef4fb;
+      color: #0f3b73;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn-valor-passo:active {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .tag-valor-texto {
+      font-size: 0.68rem;
       font-weight: 700;
       color: #0f3b73;
       white-space: nowrap;
-      flex-shrink: 0;
-      padding: 3px 6px;
-      border-radius: 6px;
-      border: 1.5px solid #0f3b73;
-      background-color: #ffffff;
-      cursor: pointer;
+      padding: 0 2px;
     }
 
     .btn-status {
-      padding: 5px 7px;
-      font-size: 0.68rem;
+      padding: 5px 6px;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       border-radius: 7px;
@@ -424,8 +461,8 @@
     }
 
     .btn-voltar-item {
-      padding: 5px 7px;
-      font-size: 0.68rem;
+      padding: 5px 6px;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       border-radius: 7px;
@@ -438,7 +475,7 @@
 
     .btn-icone {
       padding: 4px 5px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       line-height: 1;
       border-radius: 7px;
       cursor: pointer;
@@ -751,6 +788,7 @@
   <script>
     let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
     let listasCriadas = JSON.parse(localStorage.getItem('compras_listas_criadas')) || [];
+    let memoriaPrecos = JSON.parse(localStorage.getItem('compras_memoria_precos')) || {};
     let listaAtivaId = localStorage.getItem('compras_lista_ativa_id') || null;
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
     let subAbaAtiva = localStorage.getItem('compras_sub_aba_ativa') || 'a-pegar';
@@ -767,6 +805,30 @@
     let rascunhoAtivaValor = 0;
     let rascunhoAtivaQtd = 1;
 
+    function normalizarChaveItem(nome) {
+      return String(nome || '').trim().toLowerCase();
+    }
+
+    function registrarMemoriaPreco(nome, valor) {
+      const chave = normalizarChaveItem(nome);
+      const num = Number(valor) || 0;
+      if (!chave || num <= 0) return;
+      memoriaPrecos[chave] = Number(num.toFixed(2));
+      localStorage.setItem('compras_memoria_precos', JSON.stringify(memoriaPrecos));
+    }
+
+    function obterPassoPreco(valorAtual) {
+      const v = Number(valorAtual) || 0;
+      if (v < 10) return 0.5;
+      if (v < 50) return 1;
+      return 5;
+    }
+
+    function formatarMoedaCurta(valor) {
+      const num = Number(valor) || 0;
+      return 'R$' + num.toFixed(2).replace('.', ',');
+    }
+
     function formatarMoeda(valor) {
       return (Number(valor) || 0).toLocaleString('pt-BR', {
         style: 'currency',
@@ -777,6 +839,7 @@
     function salvarDados() {
       localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
       localStorage.setItem('compras_listas_criadas', JSON.stringify(listasCriadas));
+      localStorage.setItem('compras_memoria_precos', JSON.stringify(memoriaPrecos));
       localStorage.setItem('compras_sub_aba_ativa', subAbaAtiva);
       if (listaAtivaId) {
         localStorage.setItem('compras_lista_ativa_id', listaAtivaId);
@@ -1094,7 +1157,7 @@
           nome: item.nome,
           qtdBase: item.qtdBase ?? 1,
           qtd: item.qtdComprar ?? 1,
-          valorUnit: 0,
+          valorUnit: memoriaPrecos[normalizarChaveItem(item.nome)] || 0,
           pego: false
         }));
       }
@@ -1134,7 +1197,12 @@
       const nome = inputNome.value.trim();
       if (!nome) return;
 
-      const valorUnit = Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0);
+      const digitado = String(inputValor.value).trim();
+      const valorUnit = digitado !== ''
+        ? Math.max(0, parseFloat(digitado.replace(',', '.')) || 0)
+        : (memoriaPrecos[normalizarChaveItem(nome)] || 0);
+
+      if (valorUnit > 0) registrarMemoriaPreco(nome, valorUnit);
 
       lista.itens.push({
         id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -1227,6 +1295,23 @@
       renderizarListaAtiva();
     }
 
+    function ajustarValorDireto(itemId, direcao) {
+      const lista = getListaAtiva();
+      if (!lista) return;
+      const item = lista.itens.find(i => i.id === itemId);
+      if (!item) return;
+
+      const atual = Number(item.valorUnit) || 0;
+      const passo = obterPassoPreco(direcao < 0 ? Math.max(0, atual - 0.01) : atual);
+      const novoValor = Math.max(0, Number((atual + direcao * passo).toFixed(2)));
+
+      item.valorUnit = novoValor;
+      if (novoValor > 0) registrarMemoriaPreco(item.nome, novoValor);
+
+      salvarDados();
+      renderizarListaAtiva();
+    }
+
     function alternarPegoAtiva(itemId) {
       const lista = getListaAtiva();
       if (!lista) return;
@@ -1283,6 +1368,7 @@
       item.nome = nome;
       item.qtd = Math.max(1, rascunhoAtivaQtd);
       item.valorUnit = valor;
+      if (valor > 0) registrarMemoriaPreco(nome, valor);
       editandoAtivaId = null;
       salvarDados();
       renderizarListaAtiva();
@@ -1314,7 +1400,6 @@
       const qtdPegos = itensPegos.length;
       const pct = totalItens > 0 ? Math.round((qtdPegos / totalItens) * 100) : 0;
 
-      // Soma APENAS os itens pegos
       const totalPegos = itensPegos.reduce((acc, i) => acc + ((i.qtd || 0) * (i.valorUnit || 0)), 0);
 
       document.getElementById('resumo-pegos').textContent = `Pegos: ${qtdPegos} de ${totalItens}`;
@@ -1349,11 +1434,13 @@
         const spanNome = document.createElement('span');
         spanNome.className = 'item-nome';
         spanNome.textContent = item.nome;
+        spanNome.title = item.nome;
 
         const controles = document.createElement('div');
         controles.className = 'qtd-controles';
 
         const btnMenos = document.createElement('button');
+        btnMenos.type = 'button';
         btnMenos.className = 'btn-qtd';
         btnMenos.textContent = '-';
         btnMenos.onclick = () => alterarQtdAtiva(item.id, -1);
@@ -1363,6 +1450,7 @@
         spanQtd.textContent = item.qtd || 1;
 
         const btnMais = document.createElement('button');
+        btnMais.type = 'button';
         btnMais.className = 'btn-qtd';
         btnMais.textContent = '+';
         btnMais.onclick = () => alterarQtdAtiva(item.id, 1);
@@ -1371,32 +1459,55 @@
         controles.appendChild(spanQtd);
         controles.appendChild(btnMais);
 
-        const tagValor = document.createElement('button');
-        tagValor.type = 'button';
-        tagValor.className = 'tag-valor';
-        tagValor.textContent = formatarMoeda(item.valorUnit || 0);
-        tagValor.title = 'Editar valor unitário';
-        tagValor.onclick = () => iniciarEdicaoAtiva(item.id);
+        // Controle inline de valor (- / valor / +)
+        const valorBox = document.createElement('div');
+        valorBox.className = 'valor-controles';
+
+        const btnValMenos = document.createElement('button');
+        btnValMenos.type = 'button';
+        btnValMenos.className = 'btn-valor-passo';
+        btnValMenos.textContent = '-';
+        btnValMenos.title = 'Diminuir valor (passo dinâmico)';
+        btnValMenos.onclick = () => ajustarValorDireto(item.id, -1);
+
+        const spanValor = document.createElement('span');
+        spanValor.className = 'tag-valor-texto';
+        spanValor.textContent = formatarMoedaCurta(item.valorUnit || 0);
+        spanValor.title = `Passo atual: R$ ${obterPassoPreco(item.valorUnit || 0).toFixed(2).replace('.', ',')}`;
+
+        const btnValMais = document.createElement('button');
+        btnValMais.type = 'button';
+        btnValMais.className = 'btn-valor-passo';
+        btnValMais.textContent = '+';
+        btnValMais.title = 'Aumentar valor (passo dinâmico)';
+        btnValMais.onclick = () => ajustarValorDireto(item.id, 1);
+
+        valorBox.appendChild(btnValMenos);
+        valorBox.appendChild(spanValor);
+        valorBox.appendChild(btnValMais);
 
         const btnEditar = document.createElement('button');
+        btnEditar.type = 'button';
         btnEditar.className = 'btn-icone';
         btnEditar.textContent = '✏️';
         btnEditar.onclick = () => iniciarEdicaoAtiva(item.id);
 
         const btnLixeira = document.createElement('button');
+        btnLixeira.type = 'button';
         btnLixeira.className = 'btn-icone';
         btnLixeira.textContent = '🗑';
         btnLixeira.onclick = () => excluirItemAtiva(item.id);
 
         linha.appendChild(spanNome);
         linha.appendChild(controles);
-        linha.appendChild(tagValor);
+        linha.appendChild(valorBox);
 
         if (item.pego) {
           const btnVoltarItem = document.createElement('button');
           btnVoltarItem.type = 'button';
           btnVoltarItem.className = 'btn-voltar-item';
-          btnVoltarItem.textContent = '↩ A pegar';
+          btnVoltarItem.textContent = '↩';
+          btnVoltarItem.title = 'Voltar para A pegar';
           btnVoltarItem.onclick = () => alternarPegoAtiva(item.id);
           linha.appendChild(btnVoltarItem);
         } else {
