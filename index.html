@@ -22,6 +22,32 @@
       padding: 64px 10px 110px;
     }
 
+    .sync-badge {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 60;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid #0f3b73;
+      background-color: #eef4fb;
+      color: #0f3b73;
+    }
+
+    .sync-badge.ok {
+      border-color: #0f3b73;
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .sync-badge.offline {
+      border-color: #ff6b00;
+      background-color: #fff6f0;
+      color: #ff6b00;
+    }
+
     .tela {
       width: 100%;
       max-width: 480px;
@@ -59,7 +85,6 @@
       word-break: break-word;
     }
 
-    /* Menu Inicial */
     .menu {
       display: flex;
       flex-direction: column;
@@ -102,7 +127,6 @@
       border: 2px solid #0f3b73;
     }
 
-    /* Formulário de cadastro */
     .form-add {
       display: flex;
       flex-wrap: wrap;
@@ -191,7 +215,6 @@
       cursor: pointer;
     }
 
-    /* Resumo + Progresso */
     .resumo-lista {
       width: 100%;
       display: flex;
@@ -248,7 +271,6 @@
       font-size: 1rem;
     }
 
-    /* Sub-abas dentro da lista ativa */
     .sub-abas {
       width: 100%;
       display: grid;
@@ -281,7 +303,6 @@
       color: #ffffff;
     }
 
-    /* Lista compacta (1 linha por item) */
     .lista-container {
       width: 100%;
       display: flex;
@@ -306,11 +327,7 @@
       background-color: #ffffff;
     }
 
-    .item-card.falta {
-      border-color: #ff6b00;
-      background-color: #fff6f0;
-    }
-
+    .item-card.falta,
     .item-card.pego {
       border-color: #ff6b00;
       background-color: #fff6f0;
@@ -399,7 +416,6 @@
       color: #0f3b73;
     }
 
-    /* Controle inline de valor mais largo e afastado da Qtd */
     .valor-controles {
       display: flex;
       align-items: center;
@@ -443,17 +459,21 @@
       padding: 0 3px;
     }
 
-    .btn-status {
+    .btn-status,
+    .btn-voltar-item {
       padding: 6px 7px;
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       border-radius: 7px;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-status {
       border: 1.5px solid #0f3b73;
       background-color: #0f3b73;
       color: #ffffff;
-      flex-shrink: 0;
     }
 
     .item-card.falta .btn-status {
@@ -462,16 +482,9 @@
     }
 
     .btn-voltar-item {
-      padding: 6px 7px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      border-radius: 7px;
-      cursor: pointer;
       border: 1.5px solid #0f3b73;
       background-color: #ffffff;
       color: #0f3b73;
-      flex-shrink: 0;
     }
 
     .btn-icone {
@@ -486,7 +499,6 @@
       flex-shrink: 0;
     }
 
-    /* Edição inline */
     .edit-box {
       display: flex;
       flex-direction: column;
@@ -514,31 +526,27 @@
       background-color: #ffffff;
     }
 
-    .btn-salvar-edit {
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 2px solid #0f3b73;
-      background-color: #0f3b73;
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
+    .btn-salvar-edit,
     .btn-cancelar-edit {
       padding: 7px 11px;
       border-radius: 8px;
       border: 2px solid #0f3b73;
-      background-color: #ffffff;
-      color: #0f3b73;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
     }
 
-    /* Relatório e botão de nova lista */
+    .btn-salvar-edit {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .btn-cancelar-edit {
+      background-color: #ffffff;
+      color: #0f3b73;
+    }
+
     .aviso-relatorio {
       width: 100%;
       margin-top: 16px;
@@ -564,7 +572,6 @@
       margin-top: 10px;
     }
 
-    /* Cards de Listas Criadas */
     .lista-salva-card {
       width: 100%;
       display: flex;
@@ -594,7 +601,6 @@
       margin-top: 2px;
     }
 
-    /* Rodapé */
     .rodape-relatorio {
       position: fixed;
       bottom: 0;
@@ -626,7 +632,6 @@
       font-size: 0.85rem;
     }
 
-    /* Modal simples para nomear a lista */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -665,8 +670,8 @@
   </style>
 </head>
 <body>
+  <div id="sync-badge" class="sync-badge" onclick="puxarNuvem(false)">Sync: local</div>
 
-  <!-- TELA INICIAL -->
   <div id="tela-inicial" class="tela">
     <h1>Compras</h1>
     <div class="menu">
@@ -676,26 +681,22 @@
     </div>
   </div>
 
-  <!-- TELA LISTA COMPLETA -->
   <div id="tela-lista-completa" class="tela oculta">
     <button class="btn-voltar" onclick="abrirTela('tela-inicial')">← Voltar</button>
     <h1>Lista Completa</h1>
 
     <div class="form-add">
       <input type="text" id="input-novo-item" class="input-item" placeholder="Digite o item..." />
-
       <div class="base-picker">
         <span class="base-picker-label">Base</span>
         <button type="button" class="btn-mini" onclick="alterarBaseCadastro(-1)">-</button>
         <span id="valor-base-cadastro" class="base-picker-valor">1</span>
         <button type="button" class="btn-mini" onclick="alterarBaseCadastro(1)">+</button>
       </div>
-
       <button type="button" class="btn-add" onclick="adicionarItem()">Add</button>
     </div>
 
     <div id="lista-conteudo" class="lista-container"></div>
-
     <div id="box-relatorio" class="aviso-relatorio oculta"></div>
 
     <div class="rodape-relatorio">
@@ -710,28 +711,24 @@
     </div>
   </div>
 
-  <!-- TELA LISTAS CRIADAS -->
   <div id="tela-listas-criadas" class="tela oculta">
     <button class="btn-voltar" onclick="abrirTela('tela-inicial')">← Voltar</button>
     <h1>Listas Criadas</h1>
     <div id="listas-criadas-conteudo" class="lista-container"></div>
   </div>
 
-  <!-- TELA LISTA ATIVA -->
   <div id="tela-lista-ativa" class="tela oculta">
     <button class="btn-voltar" onclick="abrirTela('tela-listas-criadas')">← Listas Criadas</button>
     <h1 id="titulo-lista-ativa">Lista</h1>
 
     <div id="form-add-ativa" class="form-add">
       <input type="text" id="input-ativa-item" class="input-item" placeholder="Digite um item..." />
-
       <div class="base-picker">
         <span class="base-picker-label">Qtd</span>
         <button type="button" class="btn-mini" onclick="alterarQtdCadastroAtiva(-1)">-</button>
         <span id="valor-qtd-cadastro-ativa" class="base-picker-valor">1</span>
         <button type="button" class="btn-mini" onclick="alterarQtdCadastroAtiva(1)">+</button>
       </div>
-
       <input type="number" id="input-ativa-valor" class="input-valor-mini" step="0.01" min="0" placeholder="R$" />
       <button type="button" class="btn-add" onclick="adicionarItemAtiva()">Add</button>
     </div>
@@ -774,7 +771,6 @@
     </div>
   </div>
 
-  <!-- MODAL NOMEAR NOVA LISTA -->
   <div id="modal-nova-lista" class="modal-backdrop oculta">
     <div class="modal-box">
       <div id="modal-titulo-lista" class="modal-titulo">Nome da nova lista</div>
@@ -787,13 +783,17 @@
   </div>
 
   <script>
+    // URL do Realtime Database do projeto compras-casa-2befc (sem barra no final)
+    const FIREBASE_URL = 'https://compras-casa-2befc-default-rtdb.firebaseio.com';
+    const SALA_COMPARTILHADA = 'casa-jakson';
+
     let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
     let listasCriadas = JSON.parse(localStorage.getItem('compras_listas_criadas')) || [];
     let memoriaPrecos = JSON.parse(localStorage.getItem('compras_memoria_precos')) || {};
     let listaAtivaId = localStorage.getItem('compras_lista_ativa_id') || null;
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
     let subAbaAtiva = localStorage.getItem('compras_sub_aba_ativa') || 'a-pegar';
-    let modoCriacaoLista = 'relatorio'; // 'relatorio' | 'vazia'
+    let modoCriacaoLista = 'relatorio';
 
     let baseCadastro = 1;
     let qtdCadastroAtiva = 1;
@@ -805,6 +805,24 @@
     let rascunhoAtivaNome = '';
     let rascunhoAtivaValor = 0;
     let rascunhoAtivaQtd = 1;
+
+    let syncTimer = null;
+    let ultimoHashRemoto = '';
+    let syncInicialConcluido = false;
+
+    function firebaseConfigurado() {
+      return FIREBASE_URL.startsWith('https://') && !FIREBASE_URL.includes('SEU-PROJETO');
+    }
+
+    function endpointSala() {
+      return `${FIREBASE_URL.replace(/\/+$/, '')}/salas/${encodeURIComponent(SALA_COMPARTILHADA)}.json`;
+    }
+
+    function setSyncBadge(texto, estado = '') {
+      const el = document.getElementById('sync-badge');
+      el.textContent = texto;
+      el.className = `sync-badge ${estado}`.trim();
+    }
 
     function normalizarChaveItem(nome) {
       return String(nome || '').trim().toLowerCase();
@@ -837,13 +855,97 @@
       });
     }
 
-    function salvarDados() {
+    function renderizarTelaAtual() {
+      renderizarLista();
+      if (telaAtual === 'tela-listas-criadas') renderizarListasCriadas();
+      if (telaAtual === 'tela-lista-ativa') renderizarListaAtiva();
+    }
+
+    function salvarDados(sincronizar = true) {
       localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
       localStorage.setItem('compras_listas_criadas', JSON.stringify(listasCriadas));
       localStorage.setItem('compras_memoria_precos', JSON.stringify(memoriaPrecos));
       localStorage.setItem('compras_sub_aba_ativa', subAbaAtiva);
       if (listaAtivaId) {
         localStorage.setItem('compras_lista_ativa_id', listaAtivaId);
+      }
+      if (sincronizar && firebaseConfigurado()) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(enviarNuvem, 350);
+      }
+    }
+
+    async function puxarNuvem(silencioso = false) {
+      if (!firebaseConfigurado()) {
+        setSyncBadge('Sync: local');
+        return;
+      }
+      try {
+        const res = await fetch(endpointSala(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const dados = await res.json();
+
+        if (!dados) {
+          if (!syncInicialConcluido && (itens.length || listasCriadas.length)) {
+            await enviarNuvem();
+          }
+          syncInicialConcluido = true;
+          setSyncBadge('Sync: OK', 'ok');
+          return;
+        }
+
+        const hash = JSON.stringify({
+          i: dados.itens || [],
+          l: dados.listasCriadas || [],
+          m: dados.memoriaPrecos || {}
+        });
+
+        syncInicialConcluido = true;
+        setSyncBadge('Sync: OK', 'ok');
+
+        if (hash === ultimoHashRemoto) return;
+        ultimoHashRemoto = hash;
+
+        itens = Array.isArray(dados.itens) ? dados.itens : [];
+        listasCriadas = Array.isArray(dados.listasCriadas) ? dados.listasCriadas : [];
+        memoriaPrecos = (dados.memoriaPrecos && typeof dados.memoriaPrecos === 'object') ? dados.memoriaPrecos : {};
+
+        if (listaAtivaId && !listasCriadas.some(l => l.id === listaAtivaId)) {
+          listaAtivaId = listasCriadas[0]?.id || null;
+        }
+
+        salvarDados(false);
+        renderizarTelaAtual();
+      } catch (e) {
+        if (!silencioso) console.warn('Falha ao puxar nuvem:', e);
+        setSyncBadge('Sync: offline', 'offline');
+      }
+    }
+
+    async function enviarNuvem() {
+      if (!firebaseConfigurado()) return;
+      const payload = {
+        itens,
+        listasCriadas,
+        memoriaPrecos,
+        atualizadoEm: Date.now()
+      };
+      ultimoHashRemoto = JSON.stringify({
+        i: payload.itens,
+        l: payload.listasCriadas,
+        m: payload.memoriaPrecos
+      });
+      try {
+        const res = await fetch(endpointSala(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncBadge('Sync: OK', 'ok');
+      } catch (e) {
+        console.warn('Falha ao enviar nuvem:', e);
+        setSyncBadge('Sync: offline', 'offline');
       }
     }
 
@@ -853,15 +955,13 @@
       telaAtual = idTela;
       localStorage.setItem('compras_tela_atual', idTela);
       window.scrollTo(0, 0);
-
-      if (idTela === 'tela-listas-criadas') renderizarListasCriadas();
-      if (idTela === 'tela-lista-ativa') renderizarListaAtiva();
+      renderizarTelaAtual();
     }
 
     function trocarSubAbaAtiva(aba) {
       subAbaAtiva = aba;
       editandoAtivaId = null;
-      salvarDados();
+      salvarDados(false);
       renderizarListaAtiva();
       window.scrollTo(0, 0);
     }
@@ -880,22 +980,11 @@
       const inputNome = document.getElementById('input-novo-item');
       const nome = inputNome.value.trim();
       if (!nome) return;
-
       const base = Math.max(1, baseCadastro);
-
-      itens.push({
-        id: Date.now(),
-        nome: nome,
-        qtdBase: base,
-        qtdAtual: base,
-        qtdComprar: 0,
-        tenho: true
-      });
-
+      itens.push({ id: Date.now(), nome, qtdBase: base, qtdAtual: base, qtdComprar: 0, tenho: true });
       inputNome.value = '';
       baseCadastro = 1;
       document.getElementById('valor-base-cadastro').textContent = baseCadastro;
-
       salvarDados();
       renderizarLista();
       inputNome.focus();
@@ -904,7 +993,6 @@
     function alterarQtdComprar(id, delta) {
       const item = itens.find(i => i.id === id);
       if (!item) return;
-
       item.qtdComprar = Math.max(0, (item.qtdComprar ?? 0) + delta);
       salvarDados();
       renderizarLista();
@@ -913,7 +1001,6 @@
     function alternarStatus(id) {
       const item = itens.find(i => i.id === id);
       if (!item) return;
-
       item.tenho = !item.tenho;
       salvarDados();
       renderizarLista();
@@ -929,7 +1016,6 @@
     function iniciarEdicao(id) {
       const item = itens.find(i => i.id === id);
       if (!item) return;
-
       editandoId = id;
       rascunhoNome = item.nome;
       rascunhoBase = item.qtdBase ?? item.qtd ?? 1;
@@ -945,10 +1031,8 @@
       const input = document.getElementById(`edit-nome-${id}`);
       const novoNome = input ? input.value.trim() : rascunhoNome.trim();
       if (!novoNome) return;
-
       const item = itens.find(i => i.id === id);
       if (!item) return;
-
       item.nome = novoNome;
       item.qtdBase = Math.max(1, rascunhoBase);
       editandoId = null;
@@ -983,7 +1067,6 @@
           const spanNome = document.createElement('span');
           spanNome.className = 'item-nome';
           spanNome.textContent = item.nome;
-          spanNome.title = item.nome;
 
           const tagBase = document.createElement('span');
           tagBase.className = 'tag-base';
@@ -993,6 +1076,7 @@
           controles.className = 'qtd-controles';
 
           const btnMenos = document.createElement('button');
+          btnMenos.type = 'button';
           btnMenos.className = 'btn-qtd';
           btnMenos.textContent = '-';
           btnMenos.onclick = () => alterarQtdComprar(item.id, -1);
@@ -1002,36 +1086,32 @@
           spanQtd.textContent = comprar;
 
           const btnMais = document.createElement('button');
+          btnMais.type = 'button';
           btnMais.className = 'btn-qtd';
           btnMais.textContent = '+';
           btnMais.onclick = () => alterarQtdComprar(item.id, 1);
 
-          controles.appendChild(btnMenos);
-          controles.appendChild(spanQtd);
-          controles.appendChild(btnMais);
+          controles.append(btnMenos, spanQtd, btnMais);
 
           const btnStatus = document.createElement('button');
+          btnStatus.type = 'button';
           btnStatus.className = 'btn-status';
           btnStatus.textContent = item.tenho ? 'OK' : 'Falta';
           btnStatus.onclick = () => alternarStatus(item.id);
 
           const btnEditar = document.createElement('button');
+          btnEditar.type = 'button';
           btnEditar.className = 'btn-icone';
           btnEditar.textContent = '✏️';
           btnEditar.onclick = () => iniciarEdicao(item.id);
 
           const btnLixeira = document.createElement('button');
+          btnLixeira.type = 'button';
           btnLixeira.className = 'btn-icone';
           btnLixeira.textContent = '🗑';
           btnLixeira.onclick = () => excluirItem(item.id);
 
-          linha.appendChild(spanNome);
-          linha.appendChild(tagBase);
-          linha.appendChild(controles);
-          linha.appendChild(btnStatus);
-          linha.appendChild(btnEditar);
-          linha.appendChild(btnLixeira);
-
+          linha.append(spanNome, tagBase, controles, btnStatus, btnEditar, btnLixeira);
           card.appendChild(linha);
 
           if (editandoId === item.id) {
@@ -1047,38 +1127,19 @@
 
             const linhaEdit = document.createElement('div');
             linhaEdit.className = 'edit-linha';
-
-            const picker = document.createElement('div');
-            picker.className = 'base-picker';
-            picker.innerHTML = `
-              <span class="base-picker-label">Base</span>
-              <button type="button" class="btn-mini" onclick="alterarRascunhoBase(-1)">-</button>
-              <span class="base-picker-valor">${rascunhoBase}</span>
-              <button type="button" class="btn-mini" onclick="alterarRascunhoBase(1)">+</button>
+            linhaEdit.innerHTML = `
+              <div class="base-picker">
+                <span class="base-picker-label">Base</span>
+                <button type="button" class="btn-mini" onclick="alterarRascunhoBase(-1)">-</button>
+                <span class="base-picker-valor">${rascunhoBase}</span>
+                <button type="button" class="btn-mini" onclick="alterarRascunhoBase(1)">+</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-salvar-edit" onclick="salvarEdicao(${item.id})">Salvar</button>
+                <button type="button" class="btn-cancelar-edit" onclick="cancelarEdicao()">Cancelar</button>
+              </div>
             `;
-
-            const botoesEdit = document.createElement('div');
-            botoesEdit.style.display = 'flex';
-            botoesEdit.style.gap = '6px';
-
-            const btnSalvar = document.createElement('button');
-            btnSalvar.className = 'btn-salvar-edit';
-            btnSalvar.textContent = 'Salvar';
-            btnSalvar.onclick = () => salvarEdicao(item.id);
-
-            const btnCancelar = document.createElement('button');
-            btnCancelar.className = 'btn-cancelar-edit';
-            btnCancelar.textContent = 'Cancelar';
-            btnCancelar.onclick = cancelarEdicao;
-
-            botoesEdit.appendChild(btnSalvar);
-            botoesEdit.appendChild(btnCancelar);
-
-            linhaEdit.appendChild(picker);
-            linhaEdit.appendChild(botoesEdit);
-
-            editBox.appendChild(inputEdit);
-            editBox.appendChild(linhaEdit);
+            editBox.append(inputEdit, linhaEdit);
             card.appendChild(editBox);
           }
 
@@ -1086,8 +1147,7 @@
         });
       }
 
-      const faltando = itens.filter(i => !i.tenho).length;
-      document.getElementById('qtd-faltando').textContent = faltando;
+      document.getElementById('qtd-faltando').textContent = itens.filter(i => !i.tenho).length;
     }
 
     function obterItensRelatorio() {
@@ -1101,11 +1161,7 @@
       if (paraRelatorio.length === 0) {
         box.innerHTML = '<strong>Relatório</strong>Nenhum item marcado como "Falta" com quantidade (> 0).';
       } else {
-        const linhas = paraRelatorio.map(i => {
-          const base = i.qtdBase ?? i.qtd ?? 1;
-          const comprar = i.qtdComprar ?? 0;
-          return `${i.nome}: comprar ${comprar}x (base ${base})`;
-        });
+        const linhas = paraRelatorio.map(i => `${i.nome}: comprar ${i.qtdComprar ?? 0}x (base ${i.qtdBase ?? 1})`);
         box.innerHTML = `
           <strong>Itens para comprar (${paraRelatorio.length})</strong>
           ${linhas.join('<br>')}
@@ -1114,8 +1170,6 @@
           </button>
         `;
       }
-
-      localStorage.setItem('compras_relatorio', JSON.stringify(paraRelatorio));
       box.classList.remove('oculta');
     }
 
@@ -1124,17 +1178,12 @@
       const titulo = document.getElementById('modal-titulo-lista');
       const input = document.getElementById('input-nome-lista');
 
-      if (modo === 'relatorio') {
-        const baseRelatorio = obterItensRelatorio();
-        if (baseRelatorio.length === 0) {
-          alert('Marque ao menos um item como "Falta" e ajuste a quantidade (> 0) antes de gerar uma nova lista.');
-          return;
-        }
-        titulo.textContent = 'Nome da nova lista (do relatório)';
-      } else {
-        titulo.textContent = 'Nome da nova lista';
+      if (modo === 'relatorio' && obterItensRelatorio().length === 0) {
+        alert('Marque ao menos um item como "Falta" e ajuste a quantidade (> 0) antes de gerar uma nova lista.');
+        return;
       }
 
+      titulo.textContent = modo === 'relatorio' ? 'Nome da nova lista (do relatório)' : 'Nome da nova lista';
       const hoje = new Date();
       input.value = `Lista ${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}`;
       document.getElementById('modal-nova-lista').classList.remove('oculta');
@@ -1151,25 +1200,18 @@
       const nomeLista = input.value.trim();
       if (!nomeLista) return;
 
-      let itensIniciais = [];
-      if (modoCriacaoLista === 'relatorio') {
-        itensIniciais = obterItensRelatorio().map(item => ({
-          id: item.id + '_' + Math.floor(Math.random() * 1000),
-          nome: item.nome,
-          qtdBase: item.qtdBase ?? 1,
-          qtd: item.qtdComprar ?? 1,
-          valorUnit: memoriaPrecos[normalizarChaveItem(item.nome)] || 0,
-          pego: false
-        }));
-      }
+      const itensIniciais = modoCriacaoLista === 'relatorio'
+        ? obterItensRelatorio().map(item => ({
+            id: `${item.id}_${Math.floor(Math.random() * 1000)}`,
+            nome: item.nome,
+            qtdBase: item.qtdBase ?? 1,
+            qtd: item.qtdComprar ?? 1,
+            valorUnit: memoriaPrecos[normalizarChaveItem(item.nome)] || 0,
+            pego: false
+          }))
+        : [];
 
-      const novaLista = {
-        id: 'lista_' + Date.now(),
-        nome: nomeLista,
-        criadaEm: new Date().toISOString(),
-        itens: itensIniciais
-      };
-
+      const novaLista = { id: 'lista_' + Date.now(), nome: nomeLista, criadaEm: new Date().toISOString(), itens: itensIniciais };
       listasCriadas.unshift(novaLista);
       listaAtivaId = novaLista.id;
       subAbaAtiva = 'a-pegar';
@@ -1192,7 +1234,6 @@
     function adicionarItemAtiva() {
       const lista = getListaAtiva();
       if (!lista) return;
-
       const inputNome = document.getElementById('input-ativa-item');
       const inputValor = document.getElementById('input-ativa-valor');
       const nome = inputNome.value.trim();
@@ -1206,11 +1247,11 @@
       if (valorUnit > 0) registrarMemoriaPreco(nome, valorUnit);
 
       lista.itens.push({
-        id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        nome: nome,
+        id: `item_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        nome,
         qtdBase: qtdCadastroAtiva,
         qtd: qtdCadastroAtiva,
-        valorUnit: valorUnit,
+        valorUnit,
         pego: false
       });
 
@@ -1218,7 +1259,6 @@
       inputValor.value = '';
       qtdCadastroAtiva = 1;
       document.getElementById('valor-qtd-cadastro-ativa').textContent = '1';
-
       salvarDados();
       renderizarListaAtiva();
       inputNome.focus();
@@ -1246,37 +1286,28 @@
           listaAtivaId = lista.id;
           subAbaAtiva = 'a-pegar';
           editandoAtivaId = null;
-          salvarDados();
+          salvarDados(false);
           abrirTela('tela-lista-ativa');
         };
-
-        const nome = document.createElement('div');
-        nome.className = 'lista-salva-nome';
-        nome.textContent = lista.nome;
-
-        const meta = document.createElement('div');
-        meta.className = 'lista-salva-meta';
-        meta.textContent = `${pegosItens.length} de ${lista.itens.length} pegos • Total pegos: ${formatarMoeda(totalPegos)}`;
-
-        info.appendChild(nome);
-        info.appendChild(meta);
+        info.innerHTML = `
+          <div class="lista-salva-nome">${lista.nome}</div>
+          <div class="lista-salva-meta">${pegosItens.length} de ${lista.itens.length} pegos • Total pegos: ${formatarMoeda(totalPegos)}</div>
+        `;
 
         const btnExcluir = document.createElement('button');
+        btnExcluir.type = 'button';
         btnExcluir.className = 'btn-icone';
         btnExcluir.textContent = '🗑';
         btnExcluir.onclick = () => excluirListaCriada(lista.id);
 
-        card.appendChild(info);
-        card.appendChild(btnExcluir);
+        card.append(info, btnExcluir);
         container.appendChild(card);
       });
     }
 
     function excluirListaCriada(id) {
       listasCriadas = listasCriadas.filter(l => l.id !== id);
-      if (listaAtivaId === id) {
-        listaAtivaId = listasCriadas[0]?.id || null;
-      }
+      if (listaAtivaId === id) listaAtivaId = listasCriadas[0]?.id || null;
       salvarDados();
       renderizarListasCriadas();
     }
@@ -1286,39 +1317,28 @@
     }
 
     function alterarQtdAtiva(itemId, delta) {
-      const lista = getListaAtiva();
-      if (!lista) return;
-      const item = lista.itens.find(i => i.id === itemId);
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
       if (!item) return;
-
       item.qtd = Math.max(1, (item.qtd || 1) + delta);
       salvarDados();
       renderizarListaAtiva();
     }
 
     function ajustarValorDireto(itemId, direcao) {
-      const lista = getListaAtiva();
-      if (!lista) return;
-      const item = lista.itens.find(i => i.id === itemId);
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
       if (!item) return;
-
       const atual = Number(item.valorUnit) || 0;
       const passo = obterPassoPreco(direcao < 0 ? Math.max(0, atual - 0.01) : atual);
       const novoValor = Math.max(0, Number((atual + direcao * passo).toFixed(2)));
-
       item.valorUnit = novoValor;
       if (novoValor > 0) registrarMemoriaPreco(item.nome, novoValor);
-
       salvarDados();
       renderizarListaAtiva();
     }
 
     function alternarPegoAtiva(itemId) {
-      const lista = getListaAtiva();
-      if (!lista) return;
-      const item = lista.itens.find(i => i.id === itemId);
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
       if (!item) return;
-
       item.pego = !item.pego;
       if (editandoAtivaId === itemId) editandoAtivaId = null;
       salvarDados();
@@ -1335,11 +1355,8 @@
     }
 
     function iniciarEdicaoAtiva(itemId) {
-      const lista = getListaAtiva();
-      if (!lista) return;
-      const item = lista.itens.find(i => i.id === itemId);
+      const item = getListaAtiva()?.itens.find(i => i.id === itemId);
       if (!item) return;
-
       editandoAtivaId = itemId;
       rascunhoAtivaNome = item.nome;
       rascunhoAtivaValor = item.valorUnit || 0;
@@ -1354,18 +1371,13 @@
 
     function salvarEdicaoAtiva(itemId) {
       const lista = getListaAtiva();
-      if (!lista) return;
-      const item = lista.itens.find(i => i.id === itemId);
+      const item = lista?.itens.find(i => i.id === itemId);
       if (!item) return;
-
       const inputNome = document.getElementById(`edit-ativa-nome-${itemId}`);
       const inputValor = document.getElementById(`edit-ativa-valor-${itemId}`);
-
       const nome = inputNome ? inputNome.value.trim() : rascunhoAtivaNome.trim();
       const valor = inputValor ? Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0) : rascunhoAtivaValor;
-
       if (!nome) return;
-
       item.nome = nome;
       item.qtd = Math.max(1, rascunhoAtivaQtd);
       item.valorUnit = valor;
@@ -1400,18 +1412,15 @@
       const totalItens = lista.itens.length;
       const qtdPegos = itensPegos.length;
       const pct = totalItens > 0 ? Math.round((qtdPegos / totalItens) * 100) : 0;
-
       const totalPegos = itensPegos.reduce((acc, i) => acc + ((i.qtd || 0) * (i.valorUnit || 0)), 0);
 
       document.getElementById('resumo-pegos').textContent = `Pegos: ${qtdPegos} de ${totalItens}`;
       document.getElementById('resumo-total').textContent = formatarMoeda(totalPegos);
       document.getElementById('barra-progresso').style.width = `${pct}%`;
       document.getElementById('texto-progresso').textContent = `${pct}%`;
-
       document.getElementById('qtd-a-pegar').textContent = itensAPegar.length;
       document.getElementById('qtd-pegos-aba').textContent = qtdPegos;
       document.getElementById('qtd-pegos-rodape').textContent = qtdPegos;
-
       document.getElementById('aba-a-pegar').classList.toggle('ativa', subAbaAtiva === 'a-pegar');
       document.getElementById('aba-pegos').classList.toggle('ativa', subAbaAtiva === 'pegos');
 
@@ -1435,57 +1444,46 @@
         const spanNome = document.createElement('span');
         spanNome.className = 'item-nome';
         spanNome.textContent = item.nome;
-        spanNome.title = item.nome;
 
         const controles = document.createElement('div');
         controles.className = 'qtd-controles';
-
         const btnMenos = document.createElement('button');
         btnMenos.type = 'button';
         btnMenos.className = 'btn-qtd';
         btnMenos.textContent = '-';
         btnMenos.onclick = () => alterarQtdAtiva(item.id, -1);
-
         const spanQtd = document.createElement('span');
         spanQtd.className = 'qtd-valor';
         spanQtd.textContent = item.qtd || 1;
-
         const btnMais = document.createElement('button');
         btnMais.type = 'button';
         btnMais.className = 'btn-qtd';
         btnMais.textContent = '+';
         btnMais.onclick = () => alterarQtdAtiva(item.id, 1);
+        controles.append(btnMenos, spanQtd, btnMais);
 
-        controles.appendChild(btnMenos);
-        controles.appendChild(spanQtd);
-        controles.appendChild(btnMais);
-
-        // Controle inline de valor (- / valor / +)
         const valorBox = document.createElement('div');
         valorBox.className = 'valor-controles';
-
         const btnValMenos = document.createElement('button');
         btnValMenos.type = 'button';
         btnValMenos.className = 'btn-valor-passo';
         btnValMenos.textContent = '-';
-        btnValMenos.title = 'Diminuir valor (passo dinâmico)';
         btnValMenos.onclick = () => ajustarValorDireto(item.id, -1);
-
         const spanValor = document.createElement('span');
         spanValor.className = 'tag-valor-texto';
         spanValor.textContent = formatarMoedaCurta(item.valorUnit || 0);
-        spanValor.title = `Passo atual: R$ ${obterPassoPreco(item.valorUnit || 0).toFixed(2).replace('.', ',')}`;
-
         const btnValMais = document.createElement('button');
         btnValMais.type = 'button';
         btnValMais.className = 'btn-valor-passo';
         btnValMais.textContent = '+';
-        btnValMais.title = 'Aumentar valor (passo dinâmico)';
         btnValMais.onclick = () => ajustarValorDireto(item.id, 1);
+        valorBox.append(btnValMenos, spanValor, btnValMais);
 
-        valorBox.appendChild(btnValMenos);
-        valorBox.appendChild(spanValor);
-        valorBox.appendChild(btnValMais);
+        const btnAcao = document.createElement('button');
+        btnAcao.type = 'button';
+        btnAcao.className = item.pego ? 'btn-voltar-item' : 'btn-status';
+        btnAcao.textContent = item.pego ? '↩' : 'OK';
+        btnAcao.onclick = () => alternarPegoAtiva(item.id);
 
         const btnEditar = document.createElement('button');
         btnEditar.type = 'button';
@@ -1499,29 +1497,7 @@
         btnLixeira.textContent = '🗑';
         btnLixeira.onclick = () => excluirItemAtiva(item.id);
 
-        linha.appendChild(spanNome);
-        linha.appendChild(controles);
-        linha.appendChild(valorBox);
-
-        if (item.pego) {
-          const btnVoltarItem = document.createElement('button');
-          btnVoltarItem.type = 'button';
-          btnVoltarItem.className = 'btn-voltar-item';
-          btnVoltarItem.textContent = '↩';
-          btnVoltarItem.title = 'Voltar para A pegar';
-          btnVoltarItem.onclick = () => alternarPegoAtiva(item.id);
-          linha.appendChild(btnVoltarItem);
-        } else {
-          const btnStatus = document.createElement('button');
-          btnStatus.type = 'button';
-          btnStatus.className = 'btn-status';
-          btnStatus.textContent = 'OK';
-          btnStatus.onclick = () => alternarPegoAtiva(item.id);
-          linha.appendChild(btnStatus);
-        }
-
-        linha.appendChild(btnEditar);
-        linha.appendChild(btnLixeira);
+        linha.append(spanNome, controles, valorBox, btnAcao, btnEditar, btnLixeira);
         card.appendChild(linha);
 
         if (editandoAtivaId === item.id) {
@@ -1537,51 +1513,20 @@
 
           const linhaEdit = document.createElement('div');
           linhaEdit.className = 'edit-linha';
-
-          const pickerQtd = document.createElement('div');
-          pickerQtd.className = 'base-picker';
-          pickerQtd.innerHTML = `
-            <span class="base-picker-label">Qtd</span>
-            <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(-1)">-</button>
-            <span class="base-picker-valor">${rascunhoAtivaQtd}</span>
-            <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(1)">+</button>
+          linhaEdit.innerHTML = `
+            <div class="base-picker">
+              <span class="base-picker-label">Qtd</span>
+              <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(-1)">-</button>
+              <span class="base-picker-valor">${rascunhoAtivaQtd}</span>
+              <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(1)">+</button>
+            </div>
+            <input type="number" step="0.01" min="0" id="edit-ativa-valor-${item.id}" class="input-valor-edit" value="${rascunhoAtivaValor}" placeholder="Valor R$" />
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-salvar-edit" onclick="salvarEdicaoAtiva(${item.id})">Salvar</button>
+              <button type="button" class="btn-cancelar-edit" onclick="cancelarEdicaoAtiva()">Cancelar</button>
+            </div>
           `;
-
-          const inputValor = document.createElement('input');
-          inputValor.type = 'number';
-          inputValor.step = '0.01';
-          inputValor.min = '0';
-          inputValor.id = `edit-ativa-valor-${item.id}`;
-          inputValor.className = 'input-valor-edit';
-          inputValor.value = rascunhoAtivaValor;
-          inputValor.placeholder = 'Valor R$';
-          inputValor.oninput = (e) => {
-            rascunhoAtivaValor = Math.max(0, parseFloat(String(e.target.value).replace(',', '.')) || 0);
-          };
-
-          const botoes = document.createElement('div');
-          botoes.style.display = 'flex';
-          botoes.style.gap = '6px';
-
-          const btnSalvar = document.createElement('button');
-          btnSalvar.className = 'btn-salvar-edit';
-          btnSalvar.textContent = 'Salvar';
-          btnSalvar.onclick = () => salvarEdicaoAtiva(item.id);
-
-          const btnCancelar = document.createElement('button');
-          btnCancelar.className = 'btn-cancelar-edit';
-          btnCancelar.textContent = 'Cancelar';
-          btnCancelar.onclick = cancelarEdicaoAtiva;
-
-          botoes.appendChild(btnSalvar);
-          botoes.appendChild(btnCancelar);
-
-          linhaEdit.appendChild(pickerQtd);
-          linhaEdit.appendChild(inputValor);
-          linhaEdit.appendChild(botoes);
-
-          editBox.appendChild(inputNome);
-          editBox.appendChild(linhaEdit);
+          editBox.append(inputNome, linhaEdit);
           card.appendChild(editBox);
         }
 
@@ -1592,17 +1537,20 @@
     document.getElementById('input-novo-item').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') adicionarItem();
     });
-
     document.getElementById('input-ativa-item').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') adicionarItemAtiva();
     });
-
     document.getElementById('input-nome-lista').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') confirmarNovaLista();
     });
 
-    renderizarLista();
+    setInterval(() => {
+      if (document.visibilityState === 'visible') puxarNuvem(true);
+    }, 5000);
+
+    renderizarTelaAtual();
     abrirTela(telaAtual);
+    puxarNuvem(true);
   </script>
 </body>
 </html>
