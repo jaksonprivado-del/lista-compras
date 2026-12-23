@@ -54,7 +54,7 @@
       text-transform: uppercase;
       letter-spacing: 2px;
       color: #0f3b73;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       text-align: center;
       word-break: break-word;
     }
@@ -108,7 +108,7 @@
       flex-wrap: wrap;
       width: 100%;
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       align-items: center;
     }
 
@@ -191,6 +191,96 @@
       cursor: pointer;
     }
 
+    /* Resumo + Progresso */
+    .resumo-lista {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      background-color: #eef4fb;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .resumo-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progresso-linha {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .progresso-trilha {
+      flex: 1;
+      height: 12px;
+      background-color: #ffffff;
+      border: 1.5px solid #0f3b73;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progresso-barra {
+      height: 100%;
+      width: 0%;
+      background-color: #ff6b00;
+      transition: width 0.2s ease;
+    }
+
+    .progresso-pct {
+      min-width: 42px;
+      text-align: right;
+      font-size: 0.82rem;
+      color: #0f3b73;
+    }
+
+    .resumo-lista .total-destaque {
+      color: #ff6b00;
+      font-size: 1rem;
+    }
+
+    /* Sub-abas dentro da lista ativa */
+    .sub-abas {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-aba {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 10px;
+      border: 2px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      cursor: pointer;
+    }
+
+    .btn-aba.ativa {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    .btn-aba.aba-pegos.ativa {
+      background-color: #ff6b00;
+      border-color: #ff6b00;
+      color: #ffffff;
+    }
+
     /* Lista compacta (1 linha por item) */
     .lista-container {
       width: 100%;
@@ -222,8 +312,8 @@
     }
 
     .item-card.pego {
-      border-color: #0f3b73;
-      background-color: #eef4fb;
+      border-color: #ff6b00;
+      background-color: #fff6f0;
     }
 
     .item-linha-unica {
@@ -249,11 +339,6 @@
     .item-card.falta .tag-base,
     .item-card.falta .qtd-valor {
       color: #ff6b00;
-    }
-
-    .item-card.pego .item-nome {
-      text-decoration: line-through;
-      opacity: 0.8;
     }
 
     .tag-base {
@@ -336,6 +421,19 @@
     .item-card.falta .btn-status {
       border-color: #ff6b00;
       background-color: #ff6b00;
+    }
+
+    .btn-voltar-item {
+      padding: 5px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1.5px solid #0f3b73;
+      background-color: #ffffff;
+      color: #0f3b73;
+      flex-shrink: 0;
     }
 
     .btn-icone {
@@ -428,26 +526,6 @@
       margin-top: 10px;
     }
 
-    /* Resumo na tela da lista criada */
-    .resumo-lista {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border: 2px solid #0f3b73;
-      border-radius: 10px;
-      background-color: #eef4fb;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .resumo-lista .total-destaque {
-      color: #ff6b00;
-      font-size: 1rem;
-    }
-
     /* Cards de Listas Criadas */
     .lista-salva-card {
       width: 100%;
@@ -499,8 +577,15 @@
       gap: 8px;
     }
 
+    .rodape-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .rodape-stack .btn {
-      padding: 12px 16px;
+      padding: 12px 12px;
+      font-size: 0.85rem;
     }
 
     /* Modal simples para nomear a lista */
@@ -594,12 +679,12 @@
     <div id="listas-criadas-conteudo" class="lista-container"></div>
   </div>
 
-  <!-- TELA LISTA ATIVA (CRIADA DO ZERO OU A PARTIR DO RELATÓRIO) -->
+  <!-- TELA LISTA ATIVA -->
   <div id="tela-lista-ativa" class="tela oculta">
     <button class="btn-voltar" onclick="abrirTela('tela-listas-criadas')">← Listas Criadas</button>
     <h1 id="titulo-lista-ativa">Lista</h1>
 
-    <div class="form-add">
+    <div id="form-add-ativa" class="form-add">
       <input type="text" id="input-ativa-item" class="input-item" placeholder="Digite um item..." />
 
       <div class="base-picker">
@@ -614,15 +699,39 @@
     </div>
 
     <div class="resumo-lista">
-      <span id="resumo-pegos">Pegos: 0 / 0</span>
-      <span>Total: <strong id="resumo-total" class="total-destaque">R$ 0,00</strong></span>
+      <div class="resumo-topo">
+        <span id="resumo-pegos">Pegos: 0 de 0</span>
+        <span>Total: <strong id="resumo-total" class="total-destaque">R$ 0,00</strong></span>
+      </div>
+      <div class="progresso-linha">
+        <div class="progresso-trilha">
+          <div id="barra-progresso" class="progresso-barra"></div>
+        </div>
+        <span id="texto-progresso" class="progresso-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="sub-abas">
+      <button id="aba-a-pegar" type="button" class="btn-aba ativa" onclick="trocarSubAbaAtiva('a-pegar')">
+        A pegar (<span id="qtd-a-pegar">0</span>)
+      </button>
+      <button id="aba-pegos" type="button" class="btn-aba aba-pegos" onclick="trocarSubAbaAtiva('pegos')">
+        Itens pegos (<span id="qtd-pegos-aba">0</span>)
+      </button>
     </div>
 
     <div id="lista-ativa-conteudo" class="lista-container"></div>
 
     <div class="rodape-relatorio">
       <div class="rodape-stack">
-        <button class="btn btn-azul" onclick="concluirListaAtiva()">OK — Salvar em Listas Criadas</button>
+        <div class="rodape-grid-2">
+          <button type="button" class="btn btn-laranja" onclick="trocarSubAbaAtiva('pegos')">
+            Itens Pegos (<span id="qtd-pegos-rodape">0</span>)
+          </button>
+          <button type="button" class="btn btn-azul" onclick="concluirListaAtiva()">
+            OK — Salvar
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -644,6 +753,7 @@
     let listasCriadas = JSON.parse(localStorage.getItem('compras_listas_criadas')) || [];
     let listaAtivaId = localStorage.getItem('compras_lista_ativa_id') || null;
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
+    let subAbaAtiva = localStorage.getItem('compras_sub_aba_ativa') || 'a-pegar';
     let modoCriacaoLista = 'relatorio'; // 'relatorio' | 'vazia'
 
     let baseCadastro = 1;
@@ -655,6 +765,7 @@
     let editandoAtivaId = null;
     let rascunhoAtivaNome = '';
     let rascunhoAtivaValor = 0;
+    let rascunhoAtivaQtd = 1;
 
     function formatarMoeda(valor) {
       return (Number(valor) || 0).toLocaleString('pt-BR', {
@@ -666,6 +777,7 @@
     function salvarDados() {
       localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
       localStorage.setItem('compras_listas_criadas', JSON.stringify(listasCriadas));
+      localStorage.setItem('compras_sub_aba_ativa', subAbaAtiva);
       if (listaAtivaId) {
         localStorage.setItem('compras_lista_ativa_id', listaAtivaId);
       }
@@ -680,6 +792,14 @@
 
       if (idTela === 'tela-listas-criadas') renderizarListasCriadas();
       if (idTela === 'tela-lista-ativa') renderizarListaAtiva();
+    }
+
+    function trocarSubAbaAtiva(aba) {
+      subAbaAtiva = aba;
+      editandoAtivaId = null;
+      salvarDados();
+      renderizarListaAtiva();
+      window.scrollTo(0, 0);
     }
 
     function alterarBaseCadastro(delta) {
@@ -988,6 +1108,7 @@
 
       listasCriadas.unshift(novaLista);
       listaAtivaId = novaLista.id;
+      subAbaAtiva = 'a-pegar';
       editandoAtivaId = null;
       qtdCadastroAtiva = 1;
       document.getElementById('valor-qtd-cadastro-ativa').textContent = '1';
@@ -1044,8 +1165,8 @@
       }
 
       listasCriadas.forEach(lista => {
-        const total = lista.itens.reduce((acc, it) => acc + ((it.qtd || 0) * (it.valorUnit || 0)), 0);
-        const pegos = lista.itens.filter(it => it.pego).length;
+        const pegosItens = lista.itens.filter(it => it.pego);
+        const totalPegos = pegosItens.reduce((acc, it) => acc + ((it.qtd || 0) * (it.valorUnit || 0)), 0);
 
         const card = document.createElement('div');
         card.className = 'lista-salva-card';
@@ -1054,6 +1175,7 @@
         info.className = 'lista-salva-info';
         info.onclick = () => {
           listaAtivaId = lista.id;
+          subAbaAtiva = 'a-pegar';
           editandoAtivaId = null;
           salvarDados();
           abrirTela('tela-lista-ativa');
@@ -1065,7 +1187,7 @@
 
         const meta = document.createElement('div');
         meta.className = 'lista-salva-meta';
-        meta.textContent = `${pegos}/${lista.itens.length} pegos • Total: ${formatarMoeda(total)}`;
+        meta.textContent = `${pegosItens.length} de ${lista.itens.length} pegos • Total pegos: ${formatarMoeda(totalPegos)}`;
 
         info.appendChild(nome);
         info.appendChild(meta);
@@ -1112,6 +1234,7 @@
       if (!item) return;
 
       item.pego = !item.pego;
+      if (editandoAtivaId === itemId) editandoAtivaId = null;
       salvarDados();
       renderizarListaAtiva();
     }
@@ -1134,6 +1257,12 @@
       editandoAtivaId = itemId;
       rascunhoAtivaNome = item.nome;
       rascunhoAtivaValor = item.valorUnit || 0;
+      rascunhoAtivaQtd = item.qtd || 1;
+      renderizarListaAtiva();
+    }
+
+    function alterarRascunhoAtivaQtd(delta) {
+      rascunhoAtivaQtd = Math.max(1, rascunhoAtivaQtd + delta);
       renderizarListaAtiva();
     }
 
@@ -1146,12 +1275,13 @@
       const inputNome = document.getElementById(`edit-ativa-nome-${itemId}`);
       const inputValor = document.getElementById(`edit-ativa-valor-${itemId}`);
 
-      const nome = inputNome ? inputNome.value.trim() : item.nome;
-      const valor = inputValor ? Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0) : item.valorUnit;
+      const nome = inputNome ? inputNome.value.trim() : rascunhoAtivaNome.trim();
+      const valor = inputValor ? Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0) : rascunhoAtivaValor;
 
       if (!nome) return;
 
       item.nome = nome;
+      item.qtd = Math.max(1, rascunhoAtivaQtd);
       item.valorUnit = valor;
       editandoAtivaId = null;
       salvarDados();
@@ -1167,6 +1297,7 @@
       const lista = getListaAtiva();
       const titulo = document.getElementById('titulo-lista-ativa');
       const container = document.getElementById('lista-ativa-conteudo');
+      const formAdd = document.getElementById('form-add-ativa');
 
       if (!lista) {
         titulo.textContent = 'Lista';
@@ -1175,20 +1306,40 @@
       }
 
       titulo.textContent = lista.nome;
+      formAdd.classList.toggle('oculta', subAbaAtiva === 'pegos');
+
+      const itensPegos = lista.itens.filter(i => i.pego);
+      const itensAPegar = lista.itens.filter(i => !i.pego);
+      const totalItens = lista.itens.length;
+      const qtdPegos = itensPegos.length;
+      const pct = totalItens > 0 ? Math.round((qtdPegos / totalItens) * 100) : 0;
+
+      // Soma APENAS os itens pegos
+      const totalPegos = itensPegos.reduce((acc, i) => acc + ((i.qtd || 0) * (i.valorUnit || 0)), 0);
+
+      document.getElementById('resumo-pegos').textContent = `Pegos: ${qtdPegos} de ${totalItens}`;
+      document.getElementById('resumo-total').textContent = formatarMoeda(totalPegos);
+      document.getElementById('barra-progresso').style.width = `${pct}%`;
+      document.getElementById('texto-progresso').textContent = `${pct}%`;
+
+      document.getElementById('qtd-a-pegar').textContent = itensAPegar.length;
+      document.getElementById('qtd-pegos-aba').textContent = qtdPegos;
+      document.getElementById('qtd-pegos-rodape').textContent = qtdPegos;
+
+      document.getElementById('aba-a-pegar').classList.toggle('ativa', subAbaAtiva === 'a-pegar');
+      document.getElementById('aba-pegos').classList.toggle('ativa', subAbaAtiva === 'pegos');
+
+      const listaVisivel = subAbaAtiva === 'pegos' ? itensPegos : itensAPegar;
       container.innerHTML = '';
 
-      const pegos = lista.itens.filter(i => i.pego).length;
-      const total = lista.itens.reduce((acc, i) => acc + ((i.qtd || 0) * (i.valorUnit || 0)), 0);
-
-      document.getElementById('resumo-pegos').textContent = `Pegos: ${pegos} / ${lista.itens.length}`;
-      document.getElementById('resumo-total').textContent = formatarMoeda(total);
-
-      if (lista.itens.length === 0) {
-        container.innerHTML = '<div class="lista-vazia">Lista vazia. Digite os itens acima e clique em Add.</div>';
+      if (listaVisivel.length === 0) {
+        container.innerHTML = subAbaAtiva === 'pegos'
+          ? '<div class="lista-vazia">Nenhum item pego ainda.</div>'
+          : '<div class="lista-vazia">Nenhum item pendente para pegar.</div>';
         return;
       }
 
-      lista.itens.forEach(item => {
+      listaVisivel.forEach(item => {
         const card = document.createElement('div');
         card.className = item.pego ? 'item-card pego' : 'item-card';
 
@@ -1227,11 +1378,6 @@
         tagValor.title = 'Editar valor unitário';
         tagValor.onclick = () => iniciarEdicaoAtiva(item.id);
 
-        const btnStatus = document.createElement('button');
-        btnStatus.className = 'btn-status';
-        btnStatus.textContent = item.pego ? 'Pego' : 'OK';
-        btnStatus.onclick = () => alternarPegoAtiva(item.id);
-
         const btnEditar = document.createElement('button');
         btnEditar.className = 'btn-icone';
         btnEditar.textContent = '✏️';
@@ -1245,7 +1391,23 @@
         linha.appendChild(spanNome);
         linha.appendChild(controles);
         linha.appendChild(tagValor);
-        linha.appendChild(btnStatus);
+
+        if (item.pego) {
+          const btnVoltarItem = document.createElement('button');
+          btnVoltarItem.type = 'button';
+          btnVoltarItem.className = 'btn-voltar-item';
+          btnVoltarItem.textContent = '↩ A pegar';
+          btnVoltarItem.onclick = () => alternarPegoAtiva(item.id);
+          linha.appendChild(btnVoltarItem);
+        } else {
+          const btnStatus = document.createElement('button');
+          btnStatus.type = 'button';
+          btnStatus.className = 'btn-status';
+          btnStatus.textContent = 'OK';
+          btnStatus.onclick = () => alternarPegoAtiva(item.id);
+          linha.appendChild(btnStatus);
+        }
+
         linha.appendChild(btnEditar);
         linha.appendChild(btnLixeira);
         card.appendChild(linha);
@@ -1259,9 +1421,19 @@
           inputNome.id = `edit-ativa-nome-${item.id}`;
           inputNome.className = 'input-item';
           inputNome.value = rascunhoAtivaNome;
+          inputNome.oninput = (e) => { rascunhoAtivaNome = e.target.value; };
 
           const linhaEdit = document.createElement('div');
           linhaEdit.className = 'edit-linha';
+
+          const pickerQtd = document.createElement('div');
+          pickerQtd.className = 'base-picker';
+          pickerQtd.innerHTML = `
+            <span class="base-picker-label">Qtd</span>
+            <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(-1)">-</button>
+            <span class="base-picker-valor">${rascunhoAtivaQtd}</span>
+            <button type="button" class="btn-mini" onclick="alterarRascunhoAtivaQtd(1)">+</button>
+          `;
 
           const inputValor = document.createElement('input');
           inputValor.type = 'number';
@@ -1271,6 +1443,9 @@
           inputValor.className = 'input-valor-edit';
           inputValor.value = rascunhoAtivaValor;
           inputValor.placeholder = 'Valor R$';
+          inputValor.oninput = (e) => {
+            rascunhoAtivaValor = Math.max(0, parseFloat(String(e.target.value).replace(',', '.')) || 0);
+          };
 
           const botoes = document.createElement('div');
           botoes.style.display = 'flex';
@@ -1289,6 +1464,7 @@
           botoes.appendChild(btnSalvar);
           botoes.appendChild(btnCancelar);
 
+          linhaEdit.appendChild(pickerQtd);
           linhaEdit.appendChild(inputValor);
           linhaEdit.appendChild(botoes);
 
