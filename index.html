@@ -19,7 +19,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 80px 24px 40px;
+      padding: 70px 20px 100px;
     }
 
     .tela {
@@ -59,7 +59,7 @@
       text-transform: uppercase;
       letter-spacing: 3px;
       color: #0f3b73;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       text-align: center;
     }
 
@@ -106,71 +106,162 @@
       border: 2px solid #0f3b73;
     }
 
-    /* Lista Completa */
+    /* Adicionar item */
+    .form-add {
+      display: flex;
+      width: 100%;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .input-item {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .input-item::placeholder {
+      color: #7c96b8;
+    }
+
+    .btn-add {
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background-color: #0f3b73;
+      color: #ffffff;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+    }
+
+    /* Lista de itens */
     .lista-container {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 10px;
     }
 
-    .categoria-titulo {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #ff6b00;
-      border-bottom: 2px solid #0f3b73;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+    .lista-vazia {
+      text-align: center;
+      color: #7c96b8;
+      font-size: 0.95rem;
+      margin-top: 20px;
     }
 
     .item-linha {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 12px 14px;
       border: 2px solid #0f3b73;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      border-radius: 10px;
+      background-color: #ffffff;
+    }
+
+    .item-linha.falta {
+      border-color: #ff6b00;
+      background-color: #fff6f0;
     }
 
     .item-nome {
+      flex: 1;
       font-size: 1rem;
       font-weight: 600;
       color: #0f3b73;
+      word-break: break-word;
     }
 
-    .item-check {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 2px solid #0f3b73;
+    .item-acoes {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
+      gap: 8px;
+    }
+
+    .btn-status {
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #0f3b73;
-      background-color: #ffffff;
-    }
-
-    /* Estado Selecionado */
-    .item-linha.selecionado {
-      background-color: #ff6b00;
-      border-color: #ff6b00;
-    }
-
-    .item-linha.selecionado .item-nome {
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #0f3b73;
+      background-color: #0f3b73;
       color: #ffffff;
     }
 
-    .item-linha.selecionado .item-check {
-      border-color: #ffffff;
+    .item-linha.falta .btn-status {
+      border-color: #ff6b00;
+      background-color: #ff6b00;
+      color: #ffffff;
+    }
+
+    .btn-lixeira {
+      padding: 6px 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid #0f3b73;
       background-color: #ffffff;
+      color: #0f3b73;
+    }
+
+    .btn-lixeira:active {
+      background-color: #0f3b73;
+      color: #ffffff;
+    }
+
+    /* Barra fixa inferior para gerar relatório */
+    .rodape-relatorio {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-top: 2px solid #0f3b73;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .rodape-relatorio .btn {
+      width: 100%;
+      max-width: 400px;
+      padding: 14px 20px;
+    }
+
+    /* Caixa simples de aviso do relatório */
+    .aviso-relatorio {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 2px solid #ff6b00;
+      border-radius: 10px;
+      background-color: #fff6f0;
+      color: #0f3b73;
+      font-size: 0.95rem;
+    }
+
+    .aviso-relatorio strong {
+      display: block;
       color: #ff6b00;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
     }
   </style>
 </head>
@@ -192,79 +283,139 @@
     <button class="btn-voltar" onclick="abrirTela('tela-inicial')">← Voltar</button>
     <h1>Lista Completa</h1>
 
+    <div class="form-add">
+      <input type="text" id="input-novo-item" class="input-item" placeholder="Digite um item..." />
+      <button class="btn-add" onclick="adicionarItem()">Adicionar</button>
+    </div>
+
     <div id="lista-conteudo" class="lista-container"></div>
+
+    <div id="box-relatorio" class="aviso-relatorio oculta"></div>
+
+    <div class="rodape-relatorio">
+      <button class="btn btn-laranja" onclick="gerarRelatorio()">
+        Gerar Relatório (<span id="qtd-faltando">0</span>)
+      </button>
+    </div>
   </div>
 
   <script>
-    const itensBase = [
-      {
-        categoria: "Despensa",
-        itens: ["Arroz", "Feijão", "Açúcar", "Sal", "Óleo", "Azeite", "Café", "Macarrão", "Molho de Tomate", "Farinha de Trigo", "Farinha de Mandioca", "Leite", "Pão", "Biscoito"]
-      },
-      {
-        categoria: "Carnes e Frios",
-        itens: ["Carne Bovina", "Frango", "Carne Suína", "Ovos", "Queijo", "Presunto", "Manteiga / Margarina", "Requeijão"]
-      },
-      {
-        categoria: "Hortifrúti",
-        itens: ["Cebola", "Alho", "Tomate", "Batata", "Cenoura", "Banana", "Maçã", "Limão", "Alface"]
-      },
-      {
-        categoria: "Limpeza",
-        itens: ["Detergente", "Sabão em Pó", "Amaciante", "Água Sanitária", "Desinfetante", "Esponja de Louça", "Saco de Lixo", "Papel Toalha"]
-      },
-      {
-        categoria: "Higiene",
-        itens: ["Papel Higiênico", "Sabonete", "Shampoo", "Condicionador", "Creme Dental", "Desodorante"]
-      }
-    ];
+    // Carrega dados salvos no navegador
+    let itens = JSON.parse(localStorage.getItem('compras_lista_completa')) || [];
+    let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
+
+    function salvarDados() {
+      localStorage.setItem('compras_lista_completa', JSON.stringify(itens));
+    }
 
     function abrirTela(idTela) {
       document.querySelectorAll('.tela').forEach(tela => tela.classList.add('oculta'));
       document.getElementById(idTela).classList.remove('oculta');
+      telaAtual = idTela;
+      localStorage.setItem('compras_tela_atual', idTela);
       window.scrollTo(0, 0);
     }
 
-    function renderizarListaCompleta() {
+    function adicionarItem() {
+      const input = document.getElementById('input-novo-item');
+      const nome = input.value.trim();
+      if (!nome) return;
+
+      itens.push({
+        id: Date.now(),
+        nome: nome,
+        tenho: true // Começa como "Tenho" (você pode mudar com 1 toque)
+      });
+
+      input.value = '';
+      salvarDados();
+      renderizarLista();
+      input.focus();
+    }
+
+    function alternarStatus(id) {
+      const item = itens.find(i => i.id === id);
+      if (item) {
+        item.tenho = !item.tenho;
+        salvarDados();
+        renderizarLista();
+      }
+    }
+
+    function excluirItem(id) {
+      itens = itens.filter(i => i.id !== id);
+      salvarDados();
+      renderizarLista();
+    }
+
+    function renderizarLista() {
       const container = document.getElementById('lista-conteudo');
+      const boxRelatorio = document.getElementById('box-relatorio');
       container.innerHTML = '';
 
-      itensBase.forEach(grupo => {
-        const bloco = document.createElement('div');
-
-        const titulo = document.createElement('div');
-        titulo.className = 'categoria-titulo';
-        titulo.textContent = grupo.categoria;
-        bloco.appendChild(titulo);
-
-        grupo.itens.forEach(nomeItem => {
+      if (itens.length === 0) {
+        container.innerHTML = '<div class="lista-vazia">Nenhum item adicionado ainda.</div>';
+        boxRelatorio.classList.add('oculta');
+      } else {
+        itens.forEach(item => {
           const linha = document.createElement('div');
-          linha.className = 'item-linha';
+          linha.className = item.tenho ? 'item-linha' : 'item-linha falta';
 
           const spanNome = document.createElement('span');
           spanNome.className = 'item-nome';
-          spanNome.textContent = nomeItem;
+          spanNome.textContent = item.nome;
 
-          const spanCheck = document.createElement('span');
-          spanCheck.className = 'item-check';
-          spanCheck.textContent = '+';
+          const acoes = document.createElement('div');
+          acoes.className = 'item-acoes';
+
+          const btnStatus = document.createElement('button');
+          btnStatus.className = 'btn-status';
+          btnStatus.textContent = item.tenho ? 'Tenho ✓' : 'Falta ✕';
+          btnStatus.onclick = () => alternarStatus(item.id);
+
+          const btnLixeira = document.createElement('button');
+          btnLixeira.className = 'btn-lixeira';
+          btnLixeira.textContent = '🗑';
+          btnLixeira.title = 'Excluir';
+          btnLixeira.onclick = () => excluirItem(item.id);
+
+          acoes.appendChild(btnStatus);
+          acoes.appendChild(btnLixeira);
 
           linha.appendChild(spanNome);
-          linha.appendChild(spanCheck);
-
-          linha.addEventListener('click', () => {
-            linha.classList.toggle('selecionado');
-            spanCheck.textContent = linha.classList.contains('selecionado') ? '✓' : '+';
-          });
-
-          bloco.appendChild(linha);
+          linha.appendChild(acoes);
+          container.appendChild(linha);
         });
+      }
 
-        container.appendChild(bloco);
-      });
+      const faltando = itens.filter(i => !i.tenho).length;
+      document.getElementById('qtd-faltando').textContent = faltando;
     }
 
-    renderizarListaCompleta();
+    function gerarRelatorio() {
+      const faltando = itens.filter(i => !i.tenho);
+      const box = document.getElementById('box-relatorio');
+
+      if (faltando.length === 0) {
+        box.innerHTML = '<strong>Relatório</strong>Nenhum item marcado como "Falta" no momento.';
+      } else {
+        const nomes = faltando.map(i => i.nome).join(', ');
+        box.innerHTML = `<strong>Itens para comprar (${faltando.length})</strong>${nomes}`;
+      }
+
+      // Salva o relatório pronto para usarmos nas próximas telas
+      localStorage.setItem('compras_relatorio', JSON.stringify(faltando));
+      box.classList.remove('oculta');
+    }
+
+    // Permite adicionar apertando Enter no teclado
+    document.getElementById('input-novo-item').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') adicionarItem();
+    });
+
+    // Inicialização: restaura a tela onde você estava e carrega os itens
+    renderizarLista();
+    abrirTela(telaAtual);
   </script>
 </body>
 </html>
