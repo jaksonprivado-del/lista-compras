@@ -19,7 +19,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 64px 10px 105px;
+      padding: 64px 10px 110px;
     }
 
     .tela {
@@ -108,7 +108,7 @@
       flex-wrap: wrap;
       width: 100%;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       align-items: center;
     }
 
@@ -126,6 +126,18 @@
 
     .input-item::placeholder {
       color: #7c96b8;
+    }
+
+    .input-valor-mini {
+      width: 96px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0f3b73;
+      border: 2px solid #0f3b73;
+      border-radius: 10px;
+      outline: none;
+      background-color: #ffffff;
     }
 
     .base-picker {
@@ -536,7 +548,7 @@
     <h1>Compras</h1>
     <div class="menu">
       <button class="btn btn-azul" onclick="abrirTela('tela-lista-completa')">Lista Completa</button>
-      <button class="btn btn-laranja" onclick="abrirUltimaListaOuCriadas()">Iniciar Lista</button>
+      <button class="btn btn-laranja" onclick="abrirModalNovaLista('vazia')">Iniciar Lista</button>
       <button class="btn btn-branco" onclick="abrirTela('tela-listas-criadas')">Listas Criadas</button>
     </div>
   </div>
@@ -568,7 +580,7 @@
         <button class="btn btn-laranja" onclick="gerarRelatorio()">
           Gerar Relatório (<span id="qtd-faltando">0</span>)
         </button>
-        <button class="btn btn-azul" onclick="abrirModalNovaLista()">
+        <button class="btn btn-azul" onclick="abrirModalNovaLista('relatorio')">
           Gerar Nova Lista
         </button>
       </div>
@@ -582,10 +594,24 @@
     <div id="listas-criadas-conteudo" class="lista-container"></div>
   </div>
 
-  <!-- TELA LISTA ATIVA (CRIADA A PARTIR DO RELATÓRIO) -->
+  <!-- TELA LISTA ATIVA (CRIADA DO ZERO OU A PARTIR DO RELATÓRIO) -->
   <div id="tela-lista-ativa" class="tela oculta">
     <button class="btn-voltar" onclick="abrirTela('tela-listas-criadas')">← Listas Criadas</button>
     <h1 id="titulo-lista-ativa">Lista</h1>
+
+    <div class="form-add">
+      <input type="text" id="input-ativa-item" class="input-item" placeholder="Digite um item..." />
+
+      <div class="base-picker">
+        <span class="base-picker-label">Qtd</span>
+        <button type="button" class="btn-mini" onclick="alterarQtdCadastroAtiva(-1)">-</button>
+        <span id="valor-qtd-cadastro-ativa" class="base-picker-valor">1</span>
+        <button type="button" class="btn-mini" onclick="alterarQtdCadastroAtiva(1)">+</button>
+      </div>
+
+      <input type="number" id="input-ativa-valor" class="input-valor-mini" step="0.01" min="0" placeholder="R$" />
+      <button type="button" class="btn-add" onclick="adicionarItemAtiva()">Add</button>
+    </div>
 
     <div class="resumo-lista">
       <span id="resumo-pegos">Pegos: 0 / 0</span>
@@ -593,16 +619,22 @@
     </div>
 
     <div id="lista-ativa-conteudo" class="lista-container"></div>
+
+    <div class="rodape-relatorio">
+      <div class="rodape-stack">
+        <button class="btn btn-azul" onclick="concluirListaAtiva()">OK — Salvar em Listas Criadas</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL NOMEAR NOVA LISTA -->
   <div id="modal-nova-lista" class="modal-backdrop oculta">
     <div class="modal-box">
-      <div class="modal-titulo">Nome da nova lista</div>
+      <div id="modal-titulo-lista" class="modal-titulo">Nome da nova lista</div>
       <input type="text" id="input-nome-lista" class="input-item" placeholder="Ex: Mercado 12/2026" />
       <div class="modal-acoes">
         <button type="button" class="btn-cancelar-edit" onclick="fecharModalNovaLista()">Cancelar</button>
-        <button type="button" class="btn-salvar-edit" onclick="confirmarNovaLista()">Criar Lista</button>
+        <button type="button" class="btn-salvar-edit" onclick="confirmarNovaLista()">OK</button>
       </div>
     </div>
   </div>
@@ -612,8 +644,10 @@
     let listasCriadas = JSON.parse(localStorage.getItem('compras_listas_criadas')) || [];
     let listaAtivaId = localStorage.getItem('compras_lista_ativa_id') || null;
     let telaAtual = localStorage.getItem('compras_tela_atual') || 'tela-inicial';
+    let modoCriacaoLista = 'relatorio'; // 'relatorio' | 'vazia'
 
     let baseCadastro = 1;
+    let qtdCadastroAtiva = 1;
     let editandoId = null;
     let rascunhoNome = '';
     let rascunhoBase = 1;
@@ -648,20 +682,14 @@
       if (idTela === 'tela-lista-ativa') renderizarListaAtiva();
     }
 
-    function abrirUltimaListaOuCriadas() {
-      if (listasCriadas.length === 0) {
-        abrirTela('tela-listas-criadas');
-        return;
-      }
-      if (!listaAtivaId || !listasCriadas.some(l => l.id === listaAtivaId)) {
-        listaAtivaId = listasCriadas[0].id;
-      }
-      abrirTela('tela-lista-ativa');
-    }
-
     function alterarBaseCadastro(delta) {
       baseCadastro = Math.max(1, baseCadastro + delta);
       document.getElementById('valor-base-cadastro').textContent = baseCadastro;
+    }
+
+    function alterarQtdCadastroAtiva(delta) {
+      qtdCadastroAtiva = Math.max(1, qtdCadastroAtiva + delta);
+      document.getElementById('valor-qtd-cadastro-ativa').textContent = qtdCadastroAtiva;
     }
 
     function adicionarItem() {
@@ -897,7 +925,7 @@
         box.innerHTML = `
           <strong>Itens para comprar (${paraRelatorio.length})</strong>
           ${linhas.join('<br>')}
-          <button type="button" class="btn btn-azul btn-nova-lista-relatorio" onclick="abrirModalNovaLista()">
+          <button type="button" class="btn btn-azul btn-nova-lista-relatorio" onclick="abrirModalNovaLista('relatorio')">
             Gerar Nova Lista a partir deste Relatório
           </button>
         `;
@@ -907,17 +935,24 @@
       box.classList.remove('oculta');
     }
 
-    function abrirModalNovaLista() {
-      const baseRelatorio = obterItensRelatorio();
-      if (baseRelatorio.length === 0) {
-        alert('Marque ao menos um item como "Falta" e ajuste a quantidade (> 0) antes de gerar uma nova lista.');
-        return;
+    function abrirModalNovaLista(modo) {
+      modoCriacaoLista = modo;
+      const titulo = document.getElementById('modal-titulo-lista');
+      const input = document.getElementById('input-nome-lista');
+
+      if (modo === 'relatorio') {
+        const baseRelatorio = obterItensRelatorio();
+        if (baseRelatorio.length === 0) {
+          alert('Marque ao menos um item como "Falta" e ajuste a quantidade (> 0) antes de gerar uma nova lista.');
+          return;
+        }
+        titulo.textContent = 'Nome da nova lista (do relatório)';
+      } else {
+        titulo.textContent = 'Nome da nova lista';
       }
 
       const hoje = new Date();
-      const sugestao = `Lista ${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}`;
-      const input = document.getElementById('input-nome-lista');
-      input.value = sugestao;
+      input.value = `Lista ${String(hoje.getDate()).padStart(2, '0')}/${String(hoje.getMonth() + 1).padStart(2, '0')}`;
       document.getElementById('modal-nova-lista').classList.remove('oculta');
       input.focus();
       input.select();
@@ -932,27 +967,71 @@
       const nomeLista = input.value.trim();
       if (!nomeLista) return;
 
-      const baseRelatorio = obterItensRelatorio();
-      const novaLista = {
-        id: 'lista_' + Date.now(),
-        nome: nomeLista,
-        criadaEm: new Date().toISOString(),
-        itens: baseRelatorio.map(item => ({
+      let itensIniciais = [];
+      if (modoCriacaoLista === 'relatorio') {
+        itensIniciais = obterItensRelatorio().map(item => ({
           id: item.id + '_' + Math.floor(Math.random() * 1000),
           nome: item.nome,
           qtdBase: item.qtdBase ?? 1,
           qtd: item.qtdComprar ?? 1,
           valorUnit: 0,
           pego: false
-        }))
+        }));
+      }
+
+      const novaLista = {
+        id: 'lista_' + Date.now(),
+        nome: nomeLista,
+        criadaEm: new Date().toISOString(),
+        itens: itensIniciais
       };
 
       listasCriadas.unshift(novaLista);
       listaAtivaId = novaLista.id;
       editandoAtivaId = null;
+      qtdCadastroAtiva = 1;
+      document.getElementById('valor-qtd-cadastro-ativa').textContent = '1';
+      document.getElementById('input-ativa-item').value = '';
+      document.getElementById('input-ativa-valor').value = '';
+
       salvarDados();
       fecharModalNovaLista();
       abrirTela('tela-lista-ativa');
+    }
+
+    function concluirListaAtiva() {
+      salvarDados();
+      abrirTela('tela-listas-criadas');
+    }
+
+    function adicionarItemAtiva() {
+      const lista = getListaAtiva();
+      if (!lista) return;
+
+      const inputNome = document.getElementById('input-ativa-item');
+      const inputValor = document.getElementById('input-ativa-valor');
+      const nome = inputNome.value.trim();
+      if (!nome) return;
+
+      const valorUnit = Math.max(0, parseFloat(String(inputValor.value).replace(',', '.')) || 0);
+
+      lista.itens.push({
+        id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        nome: nome,
+        qtdBase: qtdCadastroAtiva,
+        qtd: qtdCadastroAtiva,
+        valorUnit: valorUnit,
+        pego: false
+      });
+
+      inputNome.value = '';
+      inputValor.value = '';
+      qtdCadastroAtiva = 1;
+      document.getElementById('valor-qtd-cadastro-ativa').textContent = '1';
+
+      salvarDados();
+      renderizarListaAtiva();
+      inputNome.focus();
     }
 
     function renderizarListasCriadas() {
@@ -960,7 +1039,7 @@
       container.innerHTML = '';
 
       if (listasCriadas.length === 0) {
-        container.innerHTML = '<div class="lista-vazia">Nenhuma lista criada ainda. Gere um relatório na Lista Completa.</div>';
+        container.innerHTML = '<div class="lista-vazia">Nenhuma lista criada ainda. Use "Iniciar Lista" ou gere a partir do relatório.</div>';
         return;
       }
 
@@ -1105,7 +1184,7 @@
       document.getElementById('resumo-total').textContent = formatarMoeda(total);
 
       if (lista.itens.length === 0) {
-        container.innerHTML = '<div class="lista-vazia">Esta lista está vazia.</div>';
+        container.innerHTML = '<div class="lista-vazia">Lista vazia. Digite os itens acima e clique em Add.</div>';
         return;
       }
 
@@ -1224,6 +1303,10 @@
 
     document.getElementById('input-novo-item').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') adicionarItem();
+    });
+
+    document.getElementById('input-ativa-item').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') adicionarItemAtiva();
     });
 
     document.getElementById('input-nome-lista').addEventListener('keypress', (e) => {
